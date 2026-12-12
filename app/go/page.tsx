@@ -1,6 +1,6 @@
-import { GoDemo, GoFaq, GoFinalCta, GoFooter, GoHero, GoModul, GoNav, GoPricing, GoSteps, GoStickyCta } from "@/components/go/go-sections";
+import { GoDemo, GoFaq, GoFinalCta, GoFooter, GoHero, GoHitung, GoKelebihan, GoModul, GoNav, GoPricing, GoSteps, GoStickyCta, GoTemplate, GoVideo } from "@/components/go/go-sections";
 
-// Landing page OneBizPro Go versi ringkas: manfaat dan harga di layar pertama, detail di bawahnya.
+// Landing page OneBizPro Go: manfaat di layar pertama, lalu contoh hasil (video, template) dan jumlah konten, baru harga.
 // Konten dan tautan yang berubah ada di lib/go.ts. Halaman website utama dan B2B tidak diubah.
 export default function GoPage() {
   return (
@@ -8,8 +8,12 @@ export default function GoPage() {
       <GoNav />
       <main>
         <GoHero />
-        <GoPricing />
         <GoDemo />
+        <GoVideo />
+        <GoTemplate />
+        <GoHitung />
+        <GoPricing />
+        <GoKelebihan />
         <GoModul />
         <GoSteps />
         <GoFaq />

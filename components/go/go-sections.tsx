@@ -1,5 +1,7 @@
 ﻿import Link from "next/link";
-import { FAQ, FORMATS, GO, GO_PAKET, MONEY_FEATURES, ORDER_FEATURES, PLATFORMS, PRICING_FEATURES, STEPS } from "@/lib/go";
+import Image from "next/image";
+import { BIAYA_KREDIT, CAMPURAN, FAQ, FORMATS, GO, GO_PAKET, KELEBIHAN, KREDIT, MONEY_FEATURES, ORDER_FEATURES, PLATFORMS, PRICING_FEATURES, STEPS, TEMPLATE_NAMA, VIDEO_JENIS } from "@/lib/go";
+import { Klip } from "./go-klip";
 import { GoCta } from "./go-cta";
 import { GhostButton, LogoGo, Phone, Photo, PrimaryButton, SectionHead } from "./go-ui";
 
@@ -15,7 +17,9 @@ export function GoNav() {
         </Link>
         <nav className="hidden items-center gap-6 text-sm font-semibold text-[#4f607a] md:flex" aria-label="Menu Go">
           <a href="#topi" className="hover:text-[#172d48]">Satu orang</a>
-          <a href="#demo" className="hover:text-[#172d48]">Hasilnya</a>
+          <a href="#video" className="hover:text-[#172d48]">Video</a>
+          <a href="#template" className="hover:text-[#172d48]">Template</a>
+          <a href="#hitung" className="hover:text-[#172d48]">Jumlah konten</a>
           <a href="#akses" className="hover:text-[#172d48]">Akses</a>
           <a href="#faq" className="hover:text-[#172d48]">FAQ</a>
         </nav>
@@ -56,7 +60,7 @@ export function GoHero() {
 
         <div className="relative mx-auto h-[440px] w-full max-w-[420px] sm:h-[500px]">
           <Photo src="/go/carousel-2.jpg" w={1080} h={1350} alt="Contoh slide Carousel buatan Go Content" rotate={-5} className="absolute left-0 top-4 w-[56%]" />
-          <Photo src="/go/post-1.jpg" w={1080} h={1350} alt="Contoh Instagram Post buatan Go Content" rotate={4} className="absolute right-0 top-24 w-[54%]" />
+          <Photo src="/go/post-1.jpg" w={1080} h={1350} alt="Contoh gambar buatan Go Content" rotate={4} className="absolute right-0 top-24 w-[54%]" />
           <div className="go-note absolute bottom-2 left-3 w-[58%] bg-[#fff1a8]" style={{ transform: "rotate(-2deg)" }}>
             <p className="go-note-text">semua ini dibuat dari HP, sama satu orang.</p>
           </div>
@@ -105,41 +109,16 @@ export function GoTopi() {
 export function GoDemo() {
   return (
     <section id="demo" className="go-section mx-auto max-w-6xl px-5 py-14">
-      <SectionHead hand="hasil nyata, bukan mockup" title="Dibuat langsung dengan Go Content." sub="Bikin sekali, pakai di Instagram, TikTok, Status WA, Facebook, dan YouTube Shorts. Semua gambar di sini keluar dari aplikasinya." />
+      <SectionHead hand="satu aplikasi, banyak bentuk" title="Video, gambar, dan carousel. Untuk semua sosmedmu." sub="Bikin di Go Content, lalu pakai di Instagram, TikTok, Status WA, Facebook, dan YouTube Shorts. Semua contoh di halaman ini keluar dari aplikasinya." />
       <ul className="mx-auto mt-8 grid max-w-4xl gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {FORMATS.map((f) => (
           <li key={f.nama} className="go-card bg-white p-4">
             <p className="font-bold">{f.nama}</p>
+            {"label" in f && <p className="mt-1 inline-block rounded-full bg-[#fdf2dc] px-2.5 py-0.5 text-xs font-extrabold text-[#7a4a00]">{f.label}</p>}
             <p className="mt-1 text-[15px] text-[#4f607a]">{f.tujuan}</p>
           </li>
         ))}
       </ul>
-      <div className="mt-12 flex flex-wrap items-start justify-center gap-x-6 gap-y-10">
-        <div className="w-[46%] max-w-[205px]" style={{ transform: "rotate(-2deg)" }}>
-          <div className="go-phone">
-            <div>
-              <video className="block h-auto w-full" src="/go/reels-demo.mp4" poster="/go/reels-poster.jpg" controls playsInline preload="none" aria-label="Demo video 9:16 buatan Go Content" />
-            </div>
-          </div>
-          <p className="go-hand mt-2 text-center text-2xl">Video 9:16 (MP4)</p>
-        </div>
-        <div className="w-[46%] max-w-[205px]">
-          <Photo src="/go/post-1.jpg" w={1080} h={1350} alt="Contoh Instagram Post buatan Go Content" rotate={2} />
-          <p className="go-hand mt-3 text-center text-2xl">Post</p>
-        </div>
-        <div className="w-[46%] max-w-[205px]">
-          <Photo src="/go/carousel-3.jpg" w={1080} h={1350} alt="Contoh slide Carousel buatan Go Content" rotate={-3} />
-          <p className="go-hand mt-3 text-center text-2xl">Carousel</p>
-        </div>
-        <div className="w-[46%] max-w-[170px]">
-          <Photo src="/go/story-2.jpg" w={1080} h={1920} alt="Contoh Story buatan Go Content" rotate={3} />
-          <p className="go-hand mt-3 text-center text-2xl">Story</p>
-        </div>
-        <div className="w-[46%] max-w-[205px]">
-          <Photo src="/go/carousel-1.jpg" w={1080} h={1350} alt="Contoh slide pembuka Carousel buatan Go Content" rotate={-2} />
-          <p className="go-hand mt-3 text-center text-2xl">Slide pembuka</p>
-        </div>
-      </div>
 
       <h3 className="go-hand mt-16 text-center text-3xl text-[#2563eb]">Begini tampilan di dalam aplikasinya</h3>
       <div className="mx-auto mt-8 grid max-w-3xl grid-cols-3 gap-4 sm:gap-8">
@@ -154,11 +133,113 @@ export function GoDemo() {
           </div>
         ))}
       </div>
-      <p className="mt-10 text-center text-base text-[#4f607a]">Plus AI naskah, belasan template, dan pengaturan gaya akun supaya semua kontenmu seragam.</p>
+      <p className="mt-10 text-center text-base text-[#4f607a]">Plus AI naskah, 20 template, dan pengaturan gaya akun supaya semua kontenmu seragam.</p>
       <div className="mt-8 flex flex-wrap justify-center gap-4">
         <PrimaryButton href={buyHref} location="after-demo" className="!h-14 !px-8 !text-lg">Coba Go Content</PrimaryButton>
         <GhostButton href={GO.instagramUrl} location="after-demo-ig" className="!h-14 !text-lg">Lihat contoh di Instagram</GhostButton>
       </div>
+    </section>
+  );
+}
+
+export function GoVideo() {
+  return (
+    <section id="video" className="go-section mx-auto max-w-6xl px-5 py-14">
+      <SectionHead hand="konten yang paling disukai" title={`${VIDEO_JENIS.length} jenis video, tinggal pilih.`} sub="Tulis isinya sekali, ganti jenisnya kapan saja tanpa memakai kredit. Contoh di bawah bergerak sendiri saat terlihat, ketuk untuk berhenti atau memutar." />
+      <ul className="mt-8 grid grid-cols-3 gap-x-3 gap-y-5 md:grid-cols-6">
+        {VIDEO_JENIS.map(([k, n]) => (
+          <li key={k}>
+            <Klip nama={k} label={n} />
+            <p className="mt-1.5 text-center text-[13px] font-bold leading-tight">{n}</p>
+          </li>
+        ))}
+      </ul>
+      <div className="go-card mx-auto mt-12 grid max-w-3xl items-center gap-6 bg-[#fff1a8] p-6 sm:grid-cols-[220px_1fr]">
+        <video className="mx-auto block aspect-[9/16] w-full max-w-[220px] rounded-lg border-2 border-[#172d48] bg-white" src="/go/galeri/suara.mp4" poster="/go/galeri/suara.jpg" controls playsInline preload="none" aria-label="Contoh video dengan suara narasi" />
+        <div>
+          <p className="go-hand text-2xl text-[#2563eb]">Nyalakan suaranya</p>
+          <h3 className="mt-1 text-xl font-bold">Video bersuara, tanpa rekam suara sendiri.</h3>
+          <p className="mt-2 text-[#4f607a]">Suara narasi bahasa Indonesia membacakan isi videomu. Pilih suara perempuan atau laki-laki, lama narasi sampai sekitar 50 detik. Memakai {BIAYA_KREDIT.suara} kredit per video.</p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function GoTemplate() {
+  return (
+    <section id="template" className="go-section mx-auto max-w-6xl px-5 py-14">
+      <SectionHead hand="gambar dan carousel" title={`${TEMPLATE_NAMA.length} template yang benar-benar beda.`} sub="Satu isi, banyak tampilan. Warna dan font bisa diganti, foto produkmu bisa dipasang." />
+      <ul className="mt-8 grid grid-cols-4 gap-2 sm:grid-cols-5 sm:gap-4">
+        {TEMPLATE_NAMA.map((n, i) => (
+          <li key={n}>
+            <Image src={`/go/galeri/t-${String(i).padStart(2, "0")}.jpg`} alt={`Contoh template ${n}`} width={432} height={540} sizes="(max-width: 640px) 25vw, 220px" className="block h-auto w-full rounded-md border border-[#172d48]/30 bg-white" />
+            <p className="mt-1 text-center text-xs font-bold leading-tight sm:text-sm">{n}</p>
+          </li>
+        ))}
+      </ul>
+
+      <h3 className="go-hand mt-12 text-center text-3xl text-[#2563eb]">Carousel: geser slide demi slide</h3>
+      <ul className="mt-5 flex snap-x gap-3 overflow-x-auto pb-3 lg:justify-center">
+        {[0, 1, 2, 3, 4].map((i) => (
+          <li key={i} className="w-[58%] shrink-0 snap-start sm:w-[200px]">
+            <Image src={`/go/galeri/c-${i}.jpg`} alt={`Contoh carousel, slide ${i + 1} dari 5`} width={432} height={540} sizes="(max-width: 640px) 60vw, 200px" className="block h-auto w-full rounded-md border border-[#172d48]/30" />
+          </li>
+        ))}
+      </ul>
+      <p className="mt-3 text-center text-[15px] text-[#4f607a]">Satu naskah carousel, berapa pun slidenya, memakai 1 kredit.</p>
+    </section>
+  );
+}
+
+export function GoHitung() {
+  const paket = [
+    { p: GO_PAKET.content, kredit: KREDIT.content, campur: CAMPURAN.content, w: "#ffffff" },
+    { p: GO_PAKET.starter, kredit: KREDIT.starter, campur: CAMPURAN.starter, w: "#d6e4ff" },
+    { p: GO_PAKET.complete, kredit: KREDIT.complete, campur: CAMPURAN.complete, w: "#cfeee0" },
+  ];
+  const perVideoBersuara = BIAYA_KREDIT.naskah + BIAYA_KREDIT.suara;
+  return (
+    <section id="hitung" className="go-section mx-auto max-w-6xl px-5 py-14">
+      <SectionHead hand="dapat berapa banyak?" title={`Sampai ${KREDIT.complete} konten AI sebulan.`} sub={`1 kredit = 1 konten berisi naskah AI (gambar, carousel, story, atau video tanpa suara). Video dengan suara narasi = ${perVideoBersuara} kredit.`} />
+      <div className="mt-10 grid gap-5 lg:grid-cols-3">
+        {paket.map(({ p, kredit, campur, w }) => (
+          <div key={p.name} className="go-card p-6" style={{ background: w }}>
+            <p className="go-hand text-2xl text-[#2563eb]">{p.name}</p>
+            <p className="text-sm font-semibold text-[#4f607a]">{p.price}{GO.period} · {kredit} kredit</p>
+            <p className="mt-4 text-[15px] font-bold">Pilih salah satu:</p>
+            <ul className="mt-2 space-y-1.5">
+              <li><b className="go-display text-2xl">{kredit}</b> gambar, carousel, atau story</li>
+              <li><b className="go-display text-2xl">{kredit}</b> video tanpa suara</li>
+              <li><b className="go-display text-2xl">{Math.floor(kredit / perVideoBersuara)}</b> video bersuara</li>
+            </ul>
+            <div className="mt-4 rounded-lg border-2 border-[#172d48] bg-[#fff1a8] p-4">
+              <p className="text-[15px] font-bold">Atau dicampur, misalnya:</p>
+              <p className="go-display text-4xl font-extrabold">{campur[0] + campur[1] + campur[2]} konten</p>
+              <p className="text-[15px] text-[#4f607a]">{campur[0]} gambar/carousel, {campur[1]} video tanpa suara, {campur[2]} video bersuara</p>
+            </div>
+          </div>
+        ))}
+      </div>
+      <p className="mx-auto mt-6 max-w-2xl text-center text-[15px] text-[#4f607a]">
+        Menulis sendiri tanpa AI tidak memakai kredit sama sekali. Meminta naskah dibuat ulang atau meminta ide dari AI juga memakai 1 kredit. Di Go Starter dan Go Complete, saldo kredit dipakai bersama Go Order dan Go Money. Kredit berlaku per bulan.
+      </p>
+    </section>
+  );
+}
+
+export function GoKelebihan() {
+  return (
+    <section className="go-section mx-auto max-w-6xl px-5 py-14">
+      <SectionHead hand="yang bikin ringan" title="Bukan cuma banyak pilihan." />
+      <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {KELEBIHAN.map((k) => (
+          <li key={k.t} className="go-card bg-white p-5">
+            <p className="text-lg font-bold">{k.t}</p>
+            <p className="mt-2 text-[15px] text-[#4f607a]">{k.d}</p>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

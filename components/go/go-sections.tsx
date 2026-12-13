@@ -339,22 +339,23 @@ export function GoPaket() {
   );
 }
 
-function KamuDapat({ pakai, total }: { pakai: { konten: number; bersuara: number; order: number; money: number }; total: number }) {
+function KamuDapat({ pakai, total }: { pakai: { gambar: number; video: number; bersuara: number; order: number; money: number }; total: number }) {
   const baris = [
-    [pakai.konten, "konten AI: gambar, carousel, story, atau video"],
+    [pakai.gambar, "gambar, carousel, atau story"],
+    [pakai.video, "video tanpa suara"],
     [pakai.bersuara, "video bersuara narasi"],
     ...(pakai.order ? [[pakai.order, "kali AI membaca chat atau bukti transfer di Go Order"]] : []),
     ...(pakai.money ? [[pakai.money, "kali AI membaca struk atau membuat Insight di Go Money"]] : []),
   ] as [number, string][];
   return (
     <div className="mt-5 rounded-xl border-2 border-[#172d48] bg-[#fff1a8] p-4">
-      <p className="text-sm font-extrabold uppercase tracking-wide">Kamu dapat tiap bulan</p>
+      <p className="text-sm font-extrabold uppercase tracking-wide">Sebulan bisa untuk</p>
       <ul className="mt-2 space-y-1.5">
         {baris.map(([n, l]) => (
-          <li key={l} className="flex items-baseline gap-2 leading-snug"><b className="go-display min-w-[2.6ch] text-2xl font-extrabold">{n}</b><span>{l}</span></li>
+          <li key={l} className="flex items-baseline gap-2 leading-snug"><b className="go-display min-w-[3.4ch] text-2xl font-extrabold">{n}+</b><span>{l}</span></li>
         ))}
       </ul>
-      <p className="mt-3 border-t-2 border-dashed border-[#172d48]/30 pt-2 text-sm text-[#4f607a]">Contoh pemakaian {total} kredit. Atau pakai semuanya untuk konten: <b className="text-[#172d48]">sampai {total} konten</b>.</p>
+      <p className="mt-3 border-t-2 border-dashed border-[#172d48]/30 pt-2 text-sm text-[#4f607a]">Semua sekaligus, dan masih ada sisa kredit untuk buat ulang atau minta ide. Bebas diatur: semuanya untuk gambar dan video tanpa suara pun bisa, <b className="text-[#172d48]">hingga {total} konten</b>.</p>
     </div>
   );
 }

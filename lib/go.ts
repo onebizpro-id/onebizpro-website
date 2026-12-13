@@ -73,12 +73,14 @@ export const TEMPLATE_NAMA = ["Scrapbook", "Catatan tempel", "Obrolan", "Tiket",
 
 // Biaya kredit di aplikasi: 1 naskah AI = 1 kredit, suara narasi = 5 kredit per video. Harus sama dengan server Social.
 export const BIAYA_KREDIT = { naskah: 1, suara: 5 } as const;
-// Contoh pemakaian sebulan per paket (jumlah kreditnya pas dengan saldo paket):
-// konten AI 1 kredit; video bersuara dengan naskah AI 1 + suara 5 = 6 kredit; satu bacaan AI di Go Order atau Go Money 1 kredit.
+// Contoh pemakaian sebulan per paket, ditulis sebagai angka minimal ("100+"). Jumlah kreditnya SELALU di bawah saldo paket
+// supaya masih ada sisa (40 kredit) untuk buat ulang dan minta ide:
+// gambar/carousel/story 1 kredit, video tanpa suara 1, video bersuara 1 + 5 = 6, satu bacaan AI di Go Order atau Go Money 1.
+// Content: 100 + 100 + 10x6 = 260 dari 300. Starter: 260 + 100 = 360 dari 400. Complete: 360 + 100 = 460 dari 500.
 export const PAKAI = {
-  content: { konten: 240, bersuara: 10, order: 0, money: 0 },
-  starter: { konten: 240, bersuara: 10, order: 100, money: 0 },
-  complete: { konten: 240, bersuara: 10, order: 100, money: 100 },
+  content: { gambar: 100, video: 100, bersuara: 10, order: 0, money: 0 },
+  starter: { gambar: 100, video: 100, bersuara: 10, order: 100, money: 0 },
+  complete: { gambar: 100, video: 100, bersuara: 10, order: 100, money: 100 },
 } as const;
 
 // Jenis video dan template yang ditampilkan di landing (yang paling menarik); sisanya disebut namanya saja.

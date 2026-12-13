@@ -73,18 +73,23 @@ export const TEMPLATE_NAMA = ["Scrapbook", "Catatan tempel", "Obrolan", "Tiket",
 
 // Biaya kredit di aplikasi: 1 naskah AI = 1 kredit, suara narasi = 5 kredit per video. Harus sama dengan server Social.
 export const BIAYA_KREDIT = { naskah: 1, suara: 5 } as const;
-// Contoh pemakaian campuran per paket: [gambar atau carousel, video tanpa suara, video bersuara].
-export const CAMPURAN = { content: [120, 120, 10], starter: [160, 180, 10], complete: [200, 240, 10] } as const;
+// Contoh pemakaian sebulan per paket (jumlah kreditnya pas dengan saldo paket):
+// konten AI 1 kredit; video bersuara dengan naskah AI 1 + suara 5 = 6 kredit; satu bacaan AI di Go Order atau Go Money 1 kredit.
+export const PAKAI = {
+  content: { konten: 240, bersuara: 10, order: 0, money: 0 },
+  starter: { konten: 240, bersuara: 10, order: 100, money: 0 },
+  complete: { konten: 240, bersuara: 10, order: 100, money: 100 },
+} as const;
+
+// Jenis video dan template yang ditampilkan di landing (yang paling menarik); sisanya disebut namanya saja.
+export const VIDEO_TAMPIL = ["etalase", "neon", "obrolan", "kapur", "catair", "cetak", "hitung", "sebelum", "tinta", "daftar"] as const;
+export const TEMPLATE_TAMPIL = ["Scrapbook", "Catatan tempel", "Obrolan", "Tiket", "Papan tulis", "Tegas", "Retro", "Neon", "Majalah", "Kaca", "Terminal", "Struk", "Foto di atas", "Penuh foto", "Polaroid"] as const;
 
 export const KELEBIHAN = [
-  { t: "Tulis sendiri, gratis", d: "Kredit hanya dipakai saat meminta AI. Menulis sendiri dengan kerangka yang tersedia, mengganti template, warna, dan jenis video tidak memakai kredit." },
-  { t: "Tidak perlu jago desain", d: "Pilih jenis atau template, isimu sudah ditata. Jenis video bisa dipilih otomatis mengikuti isi kontenmu." },
-  { t: "Lihat dulu sebelum memilih", d: "Tiap jenis video ditampilkan sebagai gambar contoh dari isi kontenmu sendiri." },
-  { t: "Seragam dengan gayamu", d: "Atur nama, warna, font, dan nada bicara sekali. Konten berikutnya mengikuti." },
-  { t: "Naskah sekaligus caption", d: "AI menyusun teks konten dan captionnya, lalu kamu bebas menyunting." },
-  { t: "Tidak kehabisan ide", d: "Bank ide untuk menyimpan gagasan dan kalender rencana 7 hari." },
-  { t: "Suara tanpa merekam", d: "Narasi bahasa Indonesia, pilih suara perempuan atau laki-laki. Tidak perlu mikrofon." },
-  { t: "Cukup dari HP", d: "Dibuka di browser. Hasilnya diunduh sebagai PNG, ZIP, atau MP4, atau dikirim lewat lembar bagikan HP." },
+  { t: "Tulis sendiri, gratis", d: "Kredit hanya terpakai saat meminta AI. Ganti template, warna, dan jenis video juga gratis." },
+  { t: "Tanpa jago desain", d: "Isimu langsung ditata rapi. Jenis video bisa dipilih otomatis sesuai isi." },
+  { t: "Suara tanpa merekam", d: "Narasi bahasa Indonesia, suara perempuan atau laki-laki. Tanpa mikrofon." },
+  { t: "Cukup dari HP", d: "Buka di browser, unduh PNG atau MP4, lalu bagikan ke sosmedmu." },
 ] as const;
 
 export const STEPS = [

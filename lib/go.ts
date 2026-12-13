@@ -84,8 +84,28 @@ export const PAKAI = {
 } as const;
 
 // Jenis video dan template yang ditampilkan di landing (yang paling menarik); sisanya disebut namanya saja.
-export const VIDEO_TAMPIL = ["etalase", "neon", "obrolan", "kapur", "catair", "cetak", "hitung", "sebelum", "tinta", "daftar"] as const;
-export const TEMPLATE_TAMPIL = ["Scrapbook", "Catatan tempel", "Obrolan", "Tiket", "Papan tulis", "Tegas", "Retro", "Neon", "Majalah", "Kaca", "Terminal", "Struk", "Foto di atas", "Penuh foto", "Polaroid"] as const;
+export const VIDEO_TAMPIL = ["neon", "kapur", "obrolan", "cetak", "etalase", "catair", "sebelum", "hitung", "tinta", "daftar"] as const;
+// Urutan menurut daya tarik; baris pertama pita berisi 8 yang pertama. Gambarnya (t-XX.jpg) diberi isi berbeda per template.
+export const TEMPLATE_TAMPIL = ["Penuh foto", "Neon", "Papan tulis", "Tiket", "Retro", "Polaroid", "Majalah", "Catatan tempel", "Foto di atas", "Kaca", "Obrolan", "Struk", "Tegas", "Terminal", "Scrapbook"] as const;
+
+/** Harga per hari dibulatkan ke ratusan, untuk menunjukkan betapa ringannya (Rp39.000 / 30 hari = Rp1.300). */
+export const perHari = (harga: string) => {
+  const n = Number(harga.replace(/\D/g, "")) / 30;
+  return "Rp" + (Math.round(n / 100) * 100).toLocaleString("id-ID");
+};
+
+// Alasan aman mencoba. Semua sesuai cara kerja aplikasi dan FAQ: jangan menambah janji yang tidak ada (misalnya garansi uang kembali).
+export const AMAN = [
+  { ikon: "wallet", t: "Tanpa potong otomatis", d: "Bayar sekali untuk 30 hari. Tidak ada perpanjangan otomatis: kalau cocok, beli lagi; kalau tidak, berhenti saja." },
+  { ikon: "key", t: "Tidak minta password sosmed", d: "Go tidak masuk ke akun Instagram, TikTok, atau WhatsApp-mu dan tidak pernah posting sendiri. Kamu yang mengunggah." },
+  { ikon: "eye", t: "AI hanya membaca yang kamu setujui", d: "Chat, bukti transfer, dan struk baru dikirim ke AI setelah kamu setuju. Fotonya tidak disimpan aplikasi." },
+  { ikon: "shield", t: "Biaya jelas di depan", d: "1 kredit per naskah atau bacaan AI, 5 kredit per suara narasi, dan saldonya terlihat di aplikasi. Menulis sendiri selalu gratis." },
+] as const;
+
+export const BANDING = {
+  tanpa: ["Bingung mau posting apa hari ini", "Bolak-balik buka aplikasi desain, catatan, dan perekam suara", "Feed tidak seragam, warnanya beda-beda", "Jualan dicatat di chat dan ingatan", "Tidak tahu bulan ini untung atau rugi"],
+  dengan: ["Ide dan rencana 7 hari sudah tersimpan", "Naskah, desain, video, dan suara di satu aplikasi", "Semua konten ikut gaya akunmu", "Prospek, penjualan, dan tagihan tercatat rapi", "Cuan perkiraan dan balik modal terlihat jelas"],
+} as const;
 
 export const KELEBIHAN = [
   { t: "Tulis sendiri, gratis", d: "Kredit hanya terpakai saat meminta AI. Ganti template, warna, dan jenis video juga gratis." },

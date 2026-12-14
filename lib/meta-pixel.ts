@@ -5,6 +5,8 @@
 // dan yang dioptimasi oleh campaign objective "Leads"/"Conversions" di Ads Manager.
 
 export const META_PIXEL_ID = "1062444313060832";
+// Pixel kedua "OneBizPro Go", milik akun iklan Go (act 10153533223185152), dibuat 14 Des 2026. Semua event dikirim ke kedua Pixel.
+export const META_PIXEL_ID_GO = "3328458764024958";
 
 declare global {
   interface Window {

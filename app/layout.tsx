@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { META_PIXEL_ID } from "@/lib/meta-pixel";
+import { META_PIXEL_ID, META_PIXEL_ID_GO } from "@/lib/meta-pixel";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -42,6 +42,7 @@ export default function RootLayout({
             s.parentNode.insertBefore(t,s)}(window, document,'script',
             'https://connect.facebook.net/en_US/fbevents.js');
             fbq('init', '${META_PIXEL_ID}');
+            fbq('init', '${META_PIXEL_ID_GO}');
             fbq('track', 'PageView');
           `}
         </Script>

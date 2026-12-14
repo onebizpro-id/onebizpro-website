@@ -1,7 +1,7 @@
 ﻿import Link from "next/link";
 import Image from "next/image";
 import { CircleCheck, CircleX, Eye, KeyRound, ShieldCheck, Smartphone, Wallet } from "lucide-react";
-import { AMAN, BANDING, BIAYA_KREDIT, FAQ, FORMATS, GO, GO_PAKET, KELEBIHAN, KREDIT, MONEY_FEATURES, ORDER_FEATURES, PAKAI, PLATFORMS, PRICING_FEATURES, STEPS, TEMPLATE_NAMA, TEMPLATE_TAMPIL, VIDEO_JENIS, VIDEO_TAMPIL, perHari } from "@/lib/go";
+import { AMAN, BANDING, BIAYA_KREDIT, FAQ, FORMATS, GO, GO_PAKET, KELEBIHAN, KREDIT, MONEY_FEATURES, ORDER_FEATURES, PAKAI, PLATFORMS, PRICING_FEATURES, STEPS, TEMPLATE_NAMA, TEMPLATE_TAMPIL, VIDEO_JENIS, VIDEO_TAMPIL, perHari, JUMLAH_VIDEO, JUMLAH_TEMPLATE } from "@/lib/go";
 import { Klip } from "./go-klip";
 import { GoCta } from "./go-cta";
 import { GhostButton, LogoGo, Phone, PrimaryButton, SectionHead } from "./go-ui";
@@ -56,7 +56,7 @@ export function GoHero() {
             <GhostButton href="#demo" location="hero-secondary" className="!h-14 !text-lg">Lihat hasilnya</GhostButton>
           </div>
           <ul className="mt-6 grid max-w-lg grid-cols-3 gap-3">
-            {[[String(VIDEO_JENIS.length), "jenis video"], [String(TEMPLATE_NAMA.length), "template gambar"], [String(PLATFORMS.length), "sosmed tujuan"]].map(([n, l]) => (
+            {[[JUMLAH_VIDEO, "jenis video unik"], [JUMLAH_TEMPLATE, "template gambar unik"], [String(PLATFORMS.length), "sosmed tujuan"]].map(([n, l]) => (
               <li key={l} className="go-card bg-white px-3 py-2 text-center">
                 <p className="go-display text-3xl font-extrabold text-[#2563eb]">{n}</p>
                 <p className="text-sm font-semibold leading-tight">{l}</p>
@@ -150,7 +150,7 @@ export function GoDemo() {
           </div>
         ))}
       </div>
-      <p className="mt-10 text-center text-base text-[#4f607a]">Plus AI naskah, 20 template, dan pengaturan gaya akun supaya semua kontenmu seragam.</p>
+      <p className="mt-10 text-center text-base text-[#4f607a]">Plus AI naskah, {JUMLAH_TEMPLATE} template gambar unik, dan pengaturan gaya akun supaya semua kontenmu seragam.</p>
       <div className="mt-8 flex flex-wrap justify-center gap-4">
         <PrimaryButton href={buyHref} location="after-demo" className="!h-14 !px-8 !text-lg">Coba Go Content</PrimaryButton>
         <GhostButton href={GO.instagramUrl} location="after-demo-ig" className="!h-14 !text-lg">Lihat contoh di Instagram</GhostButton>
@@ -162,7 +162,7 @@ export function GoDemo() {
 export function GoVideo() {
   return (
     <section id="video" className="go-section mx-auto max-w-6xl px-5 py-14">
-      <SectionHead hand="konten yang paling disukai" title={`${VIDEO_JENIS.length} jenis video, tinggal pilih.`} sub="Tulis isinya sekali, ganti jenisnya kapan saja tanpa memakai kredit. Contoh di bawah bergerak sendiri saat terlihat, ketuk untuk berhenti atau memutar." />
+      <SectionHead hand="konten yang paling disukai" title="Lebih dari 15 jenis video unik, tinggal pilih." sub="Tulis isinya sekali, ganti jenisnya kapan saja tanpa memakai kredit. Contoh di bawah bergerak sendiri saat terlihat, ketuk untuk berhenti atau memutar." />
       <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 md:grid-cols-5">
         {VIDEO_TAMPIL.map((k) => [k, VIDEO_JENIS.find(([j]) => j === k)?.[1] ?? k] as const).map(([k, n]) => (
           <li key={k}>
@@ -175,7 +175,7 @@ export function GoVideo() {
         <b className="text-[#172d48]">Plus {VIDEO_JENIS.length - VIDEO_TAMPIL.length} jenis lain:</b> {VIDEO_JENIS.filter(([k]) => !(VIDEO_TAMPIL as readonly string[]).includes(k)).map(([, n]) => n).join(", ")}.
       </p>
       <div className="go-card mx-auto mt-12 grid max-w-3xl items-center gap-6 bg-[#fff1a8] p-6 sm:grid-cols-[220px_1fr]">
-        <video className="mx-auto block aspect-[9/16] w-full max-w-[220px] rounded-lg border-2 border-[#172d48] bg-white" src="/go/galeri/suara.mp4" poster="/go/galeri/suara.jpg" controls playsInline preload="none" aria-label="Contoh video dengan suara narasi" />
+        <video className="mx-auto block aspect-[9/16] w-full max-w-[220px] rounded-lg border-2 border-[#172d48] bg-white" src="/go/galeri/suara-neon.mp4" poster="/go/galeri/suara-neon.jpg" controls playsInline preload="none" aria-label="Contoh video dengan suara narasi" />
         <div>
           <p className="go-hand text-2xl text-[#2563eb]">Nyalakan suaranya</p>
           <h3 className="mt-1 text-xl font-bold">Video bersuara, tanpa rekam suara sendiri.</h3>
@@ -190,7 +190,7 @@ export function GoTemplate() {
   return (
     <section id="template" className="go-section py-14">
       <div className="mx-auto max-w-6xl px-5">
-      <SectionHead hand="gambar dan carousel" title={`${TEMPLATE_NAMA.length} template yang benar-benar beda.`} sub="Satu isi, banyak tampilan. Ini sebagian di antaranya. Warna dan font bisa diganti, foto produkmu bisa dipasang." />
+      <SectionHead hand="gambar dan carousel" title="Lebih dari 20 template gambar unik." sub="Satu isi, banyak tampilan. Ini sebagian di antaranya. Warna dan font bisa diganti, foto produkmu bisa dipasang." />
       </div>
       <div className="mt-8 space-y-4">
         {[TEMPLATE_TAMPIL.slice(0, 8), TEMPLATE_TAMPIL.slice(8)].map((baris, r) => (
@@ -514,7 +514,7 @@ export function GoFinalCta() {
       <div className="mx-auto max-w-4xl px-5 py-16 text-center text-white">
         <p className="go-hand text-2xl text-[#ffe45e]">one person. one business. one AI team.</p>
         <h2 className="mt-2 text-3xl font-extrabold sm:text-5xl">Mulai dari satu konten hari ini.</h2>
-        <p className="mx-auto mt-4 max-w-xl text-lg text-white/85">{VIDEO_JENIS.length} jenis video, {TEMPLATE_NAMA.length} template, dan AI yang menyusun naskahnya. Mulai {GO_PAKET.content.price} untuk 30 hari, sekitar {perHari(GO_PAKET.content.price)} per hari.</p>
+        <p className="mx-auto mt-4 max-w-xl text-lg text-white/85">{JUMLAH_VIDEO} jenis video unik, {JUMLAH_TEMPLATE} template gambar unik, dan AI yang menyusun naskahnya. Mulai {GO_PAKET.content.price} untuk 30 hari, sekitar {perHari(GO_PAKET.content.price)} per hari.</p>
         <div className="mt-7 flex flex-wrap justify-center gap-4">
           <GoCta href={buyHref} location="final" className="go-btn !border-[#ffe45e] !bg-[#ffe45e] !text-[#172d48] !shadow-[4px_4px_0_#2563eb]">Mulai dengan Go Content</GoCta>
           <GoCta href={GO.instagramUrl} location="final-ig" className="go-btn go-btn-ghost !border-white !bg-transparent !text-white !shadow-[4px_4px_0_#2563eb]">Ikuti {GO.instagramHandle}</GoCta>

@@ -68,6 +68,10 @@ export const VIDEO_JENIS = [
   ["neon", "Lampu neon"], ["briefing", "Briefing data"],
 ] as const;
 
+// Angka yang ditampilkan ke pengunjung, sengaja dibulatkan ke bawah dengan tanda + (aslinya 18 jenis video dan 20 template).
+export const JUMLAH_VIDEO = "15+";
+export const JUMLAH_TEMPLATE = "20+";
+
 // 20 template Gambar dan Carousel, urutannya sama dengan berkas t-00.jpg sampai t-19.jpg.
 export const TEMPLATE_NAMA = ["Scrapbook", "Catatan tempel", "Obrolan", "Tiket", "Papan tulis", "Tegas", "Retro", "Neon", "Angka samping", "Kartu bersih", "Majalah", "Kaca", "Kutipan", "Terminal", "Blueprint", "Struk", "Checklist", "Foto di atas", "Penuh foto", "Polaroid"] as const;
 
@@ -122,11 +126,11 @@ export const STEPS = [
 
 export const PRICING_FEATURES = [
   "Gambar, Carousel, Story, video MP4 (9:16 dan 4:5), dan Sampul Highlight",
-  "18 jenis video, dengan suara narasi bahasa Indonesia bila mau",
+  "Lebih dari 15 jenis video unik, dengan suara narasi bahasa Indonesia bila mau",
   "Untuk Instagram, TikTok, Status WA, Facebook, dan YouTube Shorts",
   "AI Script untuk naskah dan caption",
   "Bank ide dan kalender rencana 7 hari",
-  "20 template berbeda, plus pilihan warna dan font",
+  "Lebih dari 20 template gambar unik, plus pilihan warna dan font",
   "Pengaturan gaya akun supaya hasil AI sesuai gayamu",
   "Akses lewat HP maupun komputer",
 ] as const;
@@ -153,6 +157,6 @@ export const FAQ = [
   { q: "Bagaimana sistem kredit AI?", a: `Satu naskah AI atau satu kali "Buat ulang" memakai 1 kredit, dan suara narasi memakai 5 kredit per video. Kredit dihitung per bulan. ${creditsText} Kalau kredit habis, kamu tetap bisa menulis sendiri dengan kerangka sesuai gaya yang dipilih, dan memakai ide yang sudah tersimpan di bank idemu.` },
   { q: "Bagaimana mendapatkan akun dan kode aktivasi?", a: "Beli lewat Lynk.id. Setelah pembayaran diverifikasi, kode aktivasi dikirim lewat WhatsApp atau email yang kamu pakai saat membeli. Di aplikasi, pilih Aktivasi akun, isi email dan kode itu, lalu buat kata sandimu sendiri. Kode hanya bisa dipakai sekali. Pengiriman kode dilakukan manual, jadi bisa butuh waktu." },
   { q: "Bagaimana cara menggunakannya?", a: "Buka aplikasi di browser HP atau komputer, isi gaya akunmu sekali (nama, warna, nada bicara), pilih jenis konten, tulis topik, tekan Buat dengan AI, pilih template, periksa hasilnya, lalu unduh atau kirim lewat lembar bagikan HP." },
-  { q: "Apakah bisa membuat video Reels, TikTok, atau Shorts?", a: "Bisa, 9:16 atau 4:5, diunduh sebagai MP4. Ada 18 jenis, dari teks bergerak, obrolan, papan kapur, sampai etalase produk, dan sebagian besar bisa diberi suara narasi bahasa Indonesia. Ini animasi dari teks dan fotomu, bukan penyuntingan klip rekamanmu. Video dibuat di browser, jadi biarkan halaman tetap terbuka. Kecepatan dan hasil bisa berbeda antar HP." },
+  { q: "Apakah bisa membuat video Reels, TikTok, atau Shorts?", a: "Bisa, 9:16 atau 4:5, diunduh sebagai MP4. Ada lebih dari 15 jenis, dari teks bergerak, obrolan, papan kapur, sampai etalase produk, dan sebagian besar bisa diberi suara narasi bahasa Indonesia. Ini animasi dari teks dan fotomu, bukan penyuntingan klip rekamanmu. Video dibuat di browser, jadi biarkan halaman tetap terbuka. Kecepatan dan hasil bisa berbeda antar HP." },
   { q: "Apakah bisa dipakai lewat HP?", a: "Bisa, aplikasinya dirancang untuk HP dan juga jalan di komputer. Fitur kirim lewat lembar bagikan bergantung pada HP dan versi aplikasi tujuanmu." },
 ] as const;

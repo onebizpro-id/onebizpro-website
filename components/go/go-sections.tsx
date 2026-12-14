@@ -2,6 +2,7 @@
 import Image from "next/image";
 import { CircleCheck, CircleX, Eye, KeyRound, MessageCircle, ShieldCheck, Smartphone, Wallet } from "lucide-react";
 import { waLink } from "@/lib/whatsapp";
+import type { JUDUL } from "@/lib/go";
 import { AMAN, BANDING, BIAYA_KREDIT, FAQ, FORMATS, GO, GO_PAKET, KELEBIHAN, KREDIT, MONEY_FEATURES, ORDER_FEATURES, PAKAI, PLATFORMS, PRICING_FEATURES, STEPS, TEMPLATE_NAMA, TEMPLATE_TAMPIL, VIDEO_JENIS, VIDEO_TAMPIL, perHari, JUMLAH_VIDEO, JUMLAH_TEMPLATE } from "@/lib/go";
 import { Klip } from "./go-klip";
 import { GoCta } from "./go-cta";
@@ -43,16 +44,16 @@ export function GoNav() {
   );
 }
 
-export function GoHero() {
+export function GoHero({ judul }: { judul: (typeof JUDUL)[keyof typeof JUDUL] }) {
   return (
     <section className="overflow-hidden">
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-12 lg:grid-cols-[1.1fr_0.9fr] lg:py-20">
         <div>
           <p className="go-hand text-2xl text-[#2563eb]">Kamu = CEO + admin + desainer + sales</p>
           <h1 className="mt-2 text-[2.5rem] font-extrabold leading-[1.05] sm:text-6xl lg:text-[4rem]">
-            Konten jualan tiap hari, <span className="go-mark">nggak perlu tampil di kamera.</span>
+            {judul.atas} <span className="go-mark">{judul.sorot}</span>
           </h1>
-          <p className="mt-5 text-xl font-bold">Ketik topiknya, AI bikinin naskah, gambar, sampai video. Kamu tinggal cek, terus posting.</p>
+          <p className="mt-5 text-xl font-bold">{judul.sub}</p>
           <p className="mt-3 max-w-lg text-lg text-[#4f607a]">
             Mulai <b className="text-[#172d48]">{GO_PAKET.content.price}</b> buat 30 hari. Sehari cuma <span className="go-mark font-bold text-[#172d48]">sekitar {perHari(GO_PAKET.content.price)}</span>, semua dari HP.
           </p>

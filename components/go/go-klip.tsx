@@ -18,8 +18,8 @@ export function Klip({ nama, label, className = "" }: { nama: string; label: str
     <video
       ref={ref}
       className={`block aspect-[9/16] h-auto w-full cursor-pointer rounded-lg border-2 border-[#172d48] bg-white object-cover ${className}`}
-      src={`/go/galeri/vd-${nama}.mp4`}
-      poster={`/go/galeri/vd-${nama}.jpg`}
+      src={`/go/galeri/vk-${nama}.mp4`}
+      poster={`/go/galeri/vk-${nama}.jpg`}
       muted
       loop
       playsInline

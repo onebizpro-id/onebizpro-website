@@ -28,9 +28,9 @@ export const GO = {
 // Iklan baru: tambah satu entri di JUDUL, lalu pakai ?judul=<kunci> di tautan iklannya. Jangan menulis janji yang tidak ada di aplikasi.
 export const JUDUL = {
   umum: {
-    atas: "Jualan produk digital,",
-    sorot: "kontennya biar AI yang bantu.",
-    sub: "E-book, template, kelas online, atau jasa. Ketik topiknya, AI bikinin naskah, gambar, sampai video. Nggak perlu tampil di kamera, nggak harus jago desain.",
+    atas: "Konten tiap hari,",
+    sorot: "biar AI yang bantu.",
+    sub: "Buat jualan produk digital, ngonten, affiliate, sampai jasa. Ketik topiknya, AI bikinin naskah, gambar, sampai video. Nggak perlu tampil di kamera, nggak harus jago desain.",
   },
   "tanpa-wajah": {
     atas: "Konten jualan tiap hari,",
@@ -51,8 +51,8 @@ export const JUDUL = {
 export type KunciJudul = keyof typeof JUDUL;
 
 // utm_content yang sudah dipakai iklan Meta (uji 30 Nov 2026): G = tanpa wajah, H = produk jadi.
-// Contoh produk yang paling cocok (tampil di hero). Sesuai bidang "Jualan produk digital" di pengaturan gaya akun aplikasi.
-export const PRODUK_DIGITAL = ["E-book", "Template", "Planner", "Kelas online", "Preset", "Jasa digital"] as const;
+// Siapa yang paling cocok (tampil di hero). Sesuai pilihan bidang di pengaturan gaya akun aplikasi; affiliate memakai mode Jualan produkmu.
+export const COCOK_BUAT = ["Jualan produk digital", "Kreator konten", "Affiliate", "Freelancer dan jasa"] as const;
 
 export const JUDUL_IKLAN: Record<string, KunciJudul> = { G: "tanpa-wajah", H: "produk-jadi" };
 
@@ -198,8 +198,8 @@ export const FAQ = [
   { q: "Apa aja yang dikirim ke AI? Disimpan nggak?", a: "Cuma yang kamu minta dibaca: teks chat, foto bukti transfer atau struk, atau angka laporan buat Insight. Kamu setujui dulu sebelum dikirim. AI cuma baca dan jelasin, nggak nyimpen atau ngirim apa-apa, dan fotonya nggak disimpan aplikasi. Hasilnya tetap kamu cek dulu sebelum disimpan." },
   { q: "Go Money itu pembukuan resmi?", a: "Bukan. Go Money ngasih perkiraan dari catatanmu: cuan, balik modal, dan harga minimal. Belum buat laporan pajak, stok barang, resep, utang ke pemasok, atau banyak rekening. Hasilnya bisa diekspor ke CSV buat dikirim ke akuntan." },
   { q: "Go Content udah bisa jalan otomatis sendiri?", a: "Belum. Go Content bantu nyusun naskah dan tampilan konten kalau kamu minta. Yang mutusin, ngedit, dan upload tetap kamu. Nggak ada posting otomatis ke sosmed mana pun." },
-  { q: "Cocok buat siapa?", a: "Paling pas buat kamu yang jualan produk digital: e-book, template, planner, preset, kelas online, atau jasa digital. Juga buat seller online, kreator, freelancer, dan usaha kecil yang ngurus sosmednya sendiri. Go Order dan Go Money cocok buat yang jualan online atau jasa dengan biaya yang jelas. Tim kecil juga boleh pakai." },
-  { q: "Aku jualan produk digital, kontennya bisa nyambung?", a: "Bisa banget. Pas atur gaya akun, pilih bidang Jualan produk digital dan tulis produkmu. AI bakal nyusun konten soal isi produk, cara beli, promo, sampai testimoni. Semua contoh di halaman ini juga contoh jualan produk digital." },
+  { q: "Cocok buat siapa?", a: "Buat kamu yang ngurus sosmed sendiri: penjual produk digital (e-book, template, kelas online), kreator konten, affiliate, serta freelancer dan penyedia jasa. Go Order dan Go Money pas buat yang jualan produk digital, kelas, atau jasa dengan biaya yang jelas. Tim kecil juga boleh pakai." },
+  { q: "Aku kreator, affiliate, atau jualan produk digital. Bisa nyambung?", a: "Bisa. Kreator bisa bikin konten tips, cerita, dan edukasi buat naikin interaksi. Affiliate bisa bikin konten review dan rekomendasi, tinggal isi produk yang kamu promosikan, terus arahkan ke link di bio. Penjual produk digital juga pas: AI nyusun konten soal isi produk, cara beli, promo, sampai testimoni." },
   { q: "Harganya berapa?", a: priceText },
   { q: "Aksesnya berapa lama?", a: "30 hari sejak pembayaranmu dicek. Mau lanjut? Tinggal beli lagi. Nggak ada tagihan otomatis." },
   { q: "Kredit AI itu gimana hitungannya?", a: `Satu naskah AI atau satu kali "Buat ulang" pakai 1 kredit, suara narasi pakai 5 kredit per video. Kreditnya dihitung per bulan. ${creditsText} Kalau kredit habis, kamu tetap bisa nulis sendiri pakai kerangka yang ada, dan pakai ide yang udah tersimpan di bank idemu.` },

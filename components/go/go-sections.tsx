@@ -3,7 +3,7 @@ import Image from "next/image";
 import { CircleCheck, CircleX, Eye, KeyRound, MessageCircle, ShieldCheck, Smartphone, Wallet } from "lucide-react";
 import { waLink } from "@/lib/whatsapp";
 import type { JUDUL } from "@/lib/go";
-import { AMAN, BANDING, BIAYA_KREDIT, FAQ, FORMATS, GO, GO_PAKET, KELEBIHAN, KREDIT, MONEY_FEATURES, ORDER_FEATURES, PAKAI, PLATFORMS, PRODUK_DIGITAL, PRICING_FEATURES, STEPS, TEMPLATE_NAMA, TEMPLATE_TAMPIL, VIDEO_JENIS, VIDEO_TAMPIL, perHari, JUMLAH_VIDEO, JUMLAH_TEMPLATE } from "@/lib/go";
+import { AMAN, BANDING, BIAYA_KREDIT, FAQ, FORMATS, GO, GO_PAKET, KELEBIHAN, KREDIT, MONEY_FEATURES, ORDER_FEATURES, PAKAI, PLATFORMS, COCOK_BUAT, PRICING_FEATURES, STEPS, TEMPLATE_NAMA, TEMPLATE_TAMPIL, VIDEO_JENIS, VIDEO_TAMPIL, perHari, JUMLAH_VIDEO, JUMLAH_TEMPLATE } from "@/lib/go";
 import { Klip } from "./go-klip";
 import { GoCta } from "./go-cta";
 import { GhostButton, LogoGo, Phone, PrimaryButton, SectionHead } from "./go-ui";
@@ -57,9 +57,9 @@ export function GoHero({ judul }: { judul: (typeof JUDUL)[keyof typeof JUDUL] })
           <p className="mt-3 max-w-lg text-lg text-[#4f607a]">
             Mulai <b className="text-[#172d48]">{GO_PAKET.content.price}</b> buat 30 hari. Sehari cuma <span className="go-mark font-bold text-[#172d48]">sekitar {perHari(GO_PAKET.content.price)}</span>, semua dari HP.
           </p>
-          <p className="mt-5 text-[15px] font-semibold">Pas buat jualan:</p>
+          <p className="mt-5 text-[15px] font-semibold">Pas buat kamu yang:</p>
           <ul className="mt-2 flex max-w-lg flex-wrap gap-2">
-            {PRODUK_DIGITAL.map((p) => <li key={p} className="rounded-full border-2 border-[#172d48] bg-[#fff1a8] px-3 py-1 text-sm font-semibold">{p}</li>)}
+            {COCOK_BUAT.map((p) => <li key={p} className="rounded-full border-2 border-[#172d48] bg-[#fff1a8] px-3 py-1 text-sm font-semibold">{p}</li>)}
           </ul>
           <p className="mt-4 text-[15px] font-semibold">Hasilnya bisa langsung dipakai di:</p>
           <ul className="mt-2 flex max-w-lg flex-wrap gap-2">
@@ -83,10 +83,10 @@ export function GoHero({ judul }: { judul: (typeof JUDUL)[keyof typeof JUDUL] })
 
         <div className="relative mx-auto h-[470px] w-full max-w-[440px] sm:h-[540px]">
           <div className="go-ngambang absolute left-0 top-28 w-[38%]" style={{ transform: "rotate(-7deg)" }}>
-            <Image src="/go/galeri/tpd-18.jpg" alt="Contoh template Penuh foto" width={432} height={540} priority className="block h-auto w-full rounded-lg border-2 border-[#172d48] shadow-[5px_5px_0_#172d48]" />
+            <Image src="/go/galeri/tpk-18.jpg" alt="Contoh template Penuh foto" width={432} height={540} priority className="block h-auto w-full rounded-lg border-2 border-[#172d48] shadow-[5px_5px_0_#172d48]" />
           </div>
           <div className="go-ngambang-2 absolute bottom-24 right-0 w-[38%]" style={{ transform: "rotate(6deg)" }}>
-            <Image src="/go/galeri/tpd-07.jpg" alt="Contoh template Neon" width={432} height={540} priority className="block h-auto w-full rounded-lg border-2 border-[#172d48] shadow-[5px_5px_0_#172d48]" />
+            <Image src="/go/galeri/tpk-07.jpg" alt="Contoh template Neon" width={432} height={540} priority className="block h-auto w-full rounded-lg border-2 border-[#172d48] shadow-[5px_5px_0_#172d48]" />
           </div>
           <div className="go-phone absolute left-1/2 top-0 z-10 w-[56%] -translate-x-1/2">
             <div><Klip nama="etalase" label="Etalase produk" className="!rounded-none !border-0" /></div>
@@ -215,7 +215,7 @@ export function GoTemplate() {
                 const idx = (TEMPLATE_NAMA as readonly string[]).indexOf(n);
                 return (
                   <li key={i} className="w-[150px] shrink-0 sm:w-[190px]" aria-hidden={i >= baris.length}>
-                    <Image src={`/go/galeri/tpd-${String(idx).padStart(2, "0")}.jpg`} alt={i < baris.length ? `Contoh template ${n}` : ""} width={432} height={540} sizes="190px" className="block h-auto w-full rounded-lg border-2 border-[#172d48] bg-white" />
+                    <Image src={`/go/galeri/tpk-${String(idx).padStart(2, "0")}.jpg`} alt={i < baris.length ? `Contoh template ${n}` : ""} width={432} height={540} sizes="190px" className="block h-auto w-full rounded-lg border-2 border-[#172d48] bg-white" />
                     <p className="mt-1 text-center text-sm font-bold">{n}</p>
                   </li>
                 );
@@ -229,7 +229,7 @@ export function GoTemplate() {
       <ul className="mt-5 flex snap-x gap-3 overflow-x-auto pb-3 lg:justify-center">
         {[0, 1, 2, 3, 4].map((i) => (
           <li key={i} className="w-[58%] shrink-0 snap-start sm:w-[200px]">
-            <Image src={`/go/galeri/cd-${i}.jpg`} alt={`Contoh carousel, slide ${i + 1} dari 5`} width={432} height={540} sizes="(max-width: 640px) 60vw, 200px" className="block h-auto w-full rounded-md border border-[#172d48]/30" />
+            <Image src={`/go/galeri/ck-${i}.jpg`} alt={`Contoh carousel, slide ${i + 1} dari 5`} width={432} height={540} sizes="(max-width: 640px) 60vw, 200px" className="block h-auto w-full rounded-md border border-[#172d48]/30" />
           </li>
         ))}
       </ul>

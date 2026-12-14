@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 
 /** Contoh video pendek tanpa suara: diputar hanya saat terlihat di layar, supaya halaman tetap ringan. */
-export function Klip({ nama, label }: { nama: string; label: string }) {
+export function Klip({ nama, label, className = "" }: { nama: string; label: string; className?: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   useEffect(() => {
     const v = ref.current;
@@ -17,7 +17,7 @@ export function Klip({ nama, label }: { nama: string; label: string }) {
   return (
     <video
       ref={ref}
-      className="block aspect-[9/16] h-auto w-full cursor-pointer rounded-lg border-2 border-[#172d48] bg-white object-cover"
+      className={`block aspect-[9/16] h-auto w-full cursor-pointer rounded-lg border-2 border-[#172d48] bg-white object-cover ${className}`}
       src={`/go/galeri/v-${nama}.mp4`}
       poster={`/go/galeri/v-${nama}.jpg`}
       muted

@@ -75,3 +75,17 @@
 .go-faq details[open] summary::after { content: "–"; }
 .go-faq details p { padding: 0 0 1.1rem; color: var(--go-muted); max-width: 60ch; }
 @media (prefers-reduced-motion: reduce) { .go-root { scroll-behavior: auto; } .go-btn { transition: none; } }
+
+/* pita contoh yang bergeser terus (template); berhenti saat disentuh, diam bila animasi dimatikan */
+.go-marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.go-track { display: flex; gap: 1rem; width: max-content; animation: go-geser 55s linear infinite; }
+.go-track-balik { animation-direction: reverse; animation-duration: 65s; }
+.go-marquee:hover .go-track { animation-play-state: paused; }
+@keyframes go-geser { to { transform: translateX(calc(-50% - 0.5rem)); } }
+.go-ngambang { animation: go-ngambang 5s ease-in-out infinite; }
+.go-ngambang-2 { animation: go-ngambang 6s ease-in-out -2s infinite; }
+@keyframes go-ngambang { 50% { translate: 0 -10px; } }
+@media (prefers-reduced-motion: reduce) {
+  .go-track, .go-ngambang, .go-ngambang-2 { animation: none; }
+  .go-marquee { overflow-x: auto; }
+}

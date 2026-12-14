@@ -1,9 +1,10 @@
 ﻿import Link from "next/link";
 import Image from "next/image";
-import { BIAYA_KREDIT, CAMPURAN, FAQ, FORMATS, GO, GO_PAKET, KELEBIHAN, KREDIT, MONEY_FEATURES, ORDER_FEATURES, PLATFORMS, PRICING_FEATURES, STEPS, TEMPLATE_NAMA, VIDEO_JENIS } from "@/lib/go";
+import { CircleCheck, CircleX, Eye, KeyRound, ShieldCheck, Smartphone, Wallet } from "lucide-react";
+import { AMAN, BANDING, BIAYA_KREDIT, FAQ, FORMATS, GO, GO_PAKET, KELEBIHAN, KREDIT, MONEY_FEATURES, ORDER_FEATURES, PAKAI, PLATFORMS, PRICING_FEATURES, STEPS, TEMPLATE_NAMA, TEMPLATE_TAMPIL, VIDEO_JENIS, VIDEO_TAMPIL, perHari, JUMLAH_VIDEO, JUMLAH_TEMPLATE } from "@/lib/go";
 import { Klip } from "./go-klip";
 import { GoCta } from "./go-cta";
-import { GhostButton, LogoGo, Phone, Photo, PrimaryButton, SectionHead } from "./go-ui";
+import { GhostButton, LogoGo, Phone, PrimaryButton, SectionHead } from "./go-ui";
 
 /** Tujuan tombol "Coba / Mulai Go Content": langsung ke halaman produk Go Content di Lynk.id. */
 const buyHref = GO_PAKET.content.url;
@@ -19,8 +20,7 @@ export function GoNav() {
           <a href="#topi" className="hover:text-[#172d48]">Satu orang</a>
           <a href="#video" className="hover:text-[#172d48]">Video</a>
           <a href="#template" className="hover:text-[#172d48]">Template</a>
-          <a href="#hitung" className="hover:text-[#172d48]">Jumlah konten</a>
-          <a href="#akses" className="hover:text-[#172d48]">Akses</a>
+          <a href="#akses" className="hover:text-[#172d48]">Paket</a>
           <a href="#faq" className="hover:text-[#172d48]">FAQ</a>
         </nav>
         <GoCta href="#akses" location="nav" className="go-btn go-btn-sm shrink-0 whitespace-nowrap">
@@ -45,7 +45,7 @@ export function GoHero() {
           </h1>
           <p className="mt-5 text-xl font-bold">Bikin konten, catat jualan, lihat cuan. Semua dari HP.</p>
           <p className="mt-3 max-w-lg text-lg text-[#4f607a]">
-            AI membantu menyusun, <b className="text-[#172d48]">kamu yang menentukan</b>. Mulai dari <b className="text-[#172d48]">{GO_PAKET.content.price}</b> untuk akses 30 hari.
+            AI membantu menyusun, <b className="text-[#172d48]">kamu yang menentukan</b>. Mulai dari <b className="text-[#172d48]">{GO_PAKET.content.price}</b> untuk akses 30 hari, <span className="go-mark font-bold text-[#172d48]">sekitar {perHari(GO_PAKET.content.price)} per hari</span>.
           </p>
           <p className="mt-5 text-[15px] font-semibold">Kontenmu bisa dipakai di:</p>
           <ul className="mt-2 flex max-w-lg flex-wrap gap-2">
@@ -55,14 +55,31 @@ export function GoHero() {
             <PrimaryButton href="#akses" location="hero-primary" className="!h-14 !px-8 !text-lg">Lihat paket dan harga</PrimaryButton>
             <GhostButton href="#demo" location="hero-secondary" className="!h-14 !text-lg">Lihat hasilnya</GhostButton>
           </div>
+          <ul className="mt-6 grid max-w-lg grid-cols-3 gap-3">
+            {[[JUMLAH_VIDEO, "jenis video unik"], [JUMLAH_TEMPLATE, "template gambar unik"], [String(PLATFORMS.length), "sosmed tujuan"]].map(([n, l]) => (
+              <li key={l} className="go-card bg-white px-3 py-2 text-center">
+                <p className="go-display text-3xl font-extrabold text-[#2563eb]">{n}</p>
+                <p className="text-sm font-semibold leading-tight">{l}</p>
+              </li>
+            ))}
+          </ul>
           <p className="mt-4 text-[15px] text-[#4f607a]">Dipakai dari browser HP. Kode aktivasi dikirim setelah pembayaran diverifikasi.</p>
         </div>
 
-        <div className="relative mx-auto h-[440px] w-full max-w-[420px] sm:h-[500px]">
-          <Photo src="/go/carousel-2.jpg" w={1080} h={1350} alt="Contoh slide Carousel buatan Go Content" rotate={-5} className="absolute left-0 top-4 w-[56%]" />
-          <Photo src="/go/post-1.jpg" w={1080} h={1350} alt="Contoh gambar buatan Go Content" rotate={4} className="absolute right-0 top-24 w-[54%]" />
-          <div className="go-note absolute bottom-2 left-3 w-[58%] bg-[#fff1a8]" style={{ transform: "rotate(-2deg)" }}>
-            <p className="go-note-text">semua ini dibuat dari HP, sama satu orang.</p>
+        <div className="relative mx-auto h-[470px] w-full max-w-[440px] sm:h-[540px]">
+          <div className="go-ngambang absolute left-0 top-28 w-[38%]" style={{ transform: "rotate(-7deg)" }}>
+            <Image src="/go/galeri/tp-18.jpg" alt="Contoh template Penuh foto" width={432} height={540} priority className="block h-auto w-full rounded-lg border-2 border-[#172d48] shadow-[5px_5px_0_#172d48]" />
+          </div>
+          <div className="go-ngambang-2 absolute bottom-24 right-0 w-[38%]" style={{ transform: "rotate(6deg)" }}>
+            <Image src="/go/galeri/tp-07.jpg" alt="Contoh template Neon" width={432} height={540} priority className="block h-auto w-full rounded-lg border-2 border-[#172d48] shadow-[5px_5px_0_#172d48]" />
+          </div>
+          <div className="go-phone absolute left-1/2 top-0 z-10 w-[56%] -translate-x-1/2">
+            <div><Klip nama="etalase" label="Etalase produk" className="!rounded-none !border-0" /></div>
+          </div>
+          <div className="absolute bottom-0 left-0 z-20 w-[50%]">
+            <div className="go-note bg-[#fff1a8]" style={{ transform: "rotate(-3deg)" }}>
+              <p className="go-note-text">semua ini dibuat dari HP, sama satu orang.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -133,7 +150,7 @@ export function GoDemo() {
           </div>
         ))}
       </div>
-      <p className="mt-10 text-center text-base text-[#4f607a]">Plus AI naskah, 20 template, dan pengaturan gaya akun supaya semua kontenmu seragam.</p>
+      <p className="mt-10 text-center text-base text-[#4f607a]">Plus AI naskah, {JUMLAH_TEMPLATE} template gambar unik, dan pengaturan gaya akun supaya semua kontenmu seragam.</p>
       <div className="mt-8 flex flex-wrap justify-center gap-4">
         <PrimaryButton href={buyHref} location="after-demo" className="!h-14 !px-8 !text-lg">Coba Go Content</PrimaryButton>
         <GhostButton href={GO.instagramUrl} location="after-demo-ig" className="!h-14 !text-lg">Lihat contoh di Instagram</GhostButton>
@@ -145,17 +162,20 @@ export function GoDemo() {
 export function GoVideo() {
   return (
     <section id="video" className="go-section mx-auto max-w-6xl px-5 py-14">
-      <SectionHead hand="konten yang paling disukai" title={`${VIDEO_JENIS.length} jenis video, tinggal pilih.`} sub="Tulis isinya sekali, ganti jenisnya kapan saja tanpa memakai kredit. Contoh di bawah bergerak sendiri saat terlihat, ketuk untuk berhenti atau memutar." />
-      <ul className="mt-8 grid grid-cols-3 gap-x-3 gap-y-5 md:grid-cols-6">
-        {VIDEO_JENIS.map(([k, n]) => (
+      <SectionHead hand="konten yang paling disukai" title="Lebih dari 15 jenis video unik, tinggal pilih." sub="Tulis isinya sekali, ganti jenisnya kapan saja tanpa memakai kredit. Contoh di bawah bergerak sendiri saat terlihat, ketuk untuk berhenti atau memutar." />
+      <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 md:grid-cols-5">
+        {VIDEO_TAMPIL.map((k) => [k, VIDEO_JENIS.find(([j]) => j === k)?.[1] ?? k] as const).map(([k, n]) => (
           <li key={k}>
             <Klip nama={k} label={n} />
-            <p className="mt-1.5 text-center text-[13px] font-bold leading-tight">{n}</p>
+            <p className="mt-1.5 text-center text-[15px] font-bold leading-tight">{n}</p>
           </li>
         ))}
       </ul>
+      <p className="mx-auto mt-6 max-w-3xl text-center text-[15px] text-[#4f607a]">
+        <b className="text-[#172d48]">Plus {VIDEO_JENIS.length - VIDEO_TAMPIL.length} jenis lain:</b> {VIDEO_JENIS.filter(([k]) => !(VIDEO_TAMPIL as readonly string[]).includes(k)).map(([, n]) => n).join(", ")}.
+      </p>
       <div className="go-card mx-auto mt-12 grid max-w-3xl items-center gap-6 bg-[#fff1a8] p-6 sm:grid-cols-[220px_1fr]">
-        <video className="mx-auto block aspect-[9/16] w-full max-w-[220px] rounded-lg border-2 border-[#172d48] bg-white" src="/go/galeri/suara.mp4" poster="/go/galeri/suara.jpg" controls playsInline preload="none" aria-label="Contoh video dengan suara narasi" />
+        <video className="mx-auto block aspect-[9/16] w-full max-w-[220px] rounded-lg border-2 border-[#172d48] bg-white" src="/go/galeri/suara-neon.mp4" poster="/go/galeri/suara-neon.jpg" controls playsInline preload="none" aria-label="Contoh video dengan suara narasi" />
         <div>
           <p className="go-hand text-2xl text-[#2563eb]">Nyalakan suaranya</p>
           <h3 className="mt-1 text-xl font-bold">Video bersuara, tanpa rekam suara sendiri.</h3>
@@ -168,17 +188,28 @@ export function GoVideo() {
 
 export function GoTemplate() {
   return (
-    <section id="template" className="go-section mx-auto max-w-6xl px-5 py-14">
-      <SectionHead hand="gambar dan carousel" title={`${TEMPLATE_NAMA.length} template yang benar-benar beda.`} sub="Satu isi, banyak tampilan. Warna dan font bisa diganti, foto produkmu bisa dipasang." />
-      <ul className="mt-8 grid grid-cols-4 gap-2 sm:grid-cols-5 sm:gap-4">
-        {TEMPLATE_NAMA.map((n, i) => (
-          <li key={n}>
-            <Image src={`/go/galeri/t-${String(i).padStart(2, "0")}.jpg`} alt={`Contoh template ${n}`} width={432} height={540} sizes="(max-width: 640px) 25vw, 220px" className="block h-auto w-full rounded-md border border-[#172d48]/30 bg-white" />
-            <p className="mt-1 text-center text-xs font-bold leading-tight sm:text-sm">{n}</p>
-          </li>
+    <section id="template" className="go-section py-14">
+      <div className="mx-auto max-w-6xl px-5">
+      <SectionHead hand="gambar dan carousel" title="Lebih dari 20 template gambar unik." sub="Satu isi, banyak tampilan. Ini sebagian di antaranya. Warna dan font bisa diganti, foto produkmu bisa dipasang." />
+      </div>
+      <div className="mt-8 space-y-4">
+        {[TEMPLATE_TAMPIL.slice(0, 8), TEMPLATE_TAMPIL.slice(8)].map((baris, r) => (
+          <div key={r} className="go-marquee">
+            <ul className={`go-track ${r ? "go-track-balik" : ""}`}>
+              {[...baris, ...baris].map((n, i) => {
+                const idx = (TEMPLATE_NAMA as readonly string[]).indexOf(n);
+                return (
+                  <li key={i} className="w-[150px] shrink-0 sm:w-[190px]" aria-hidden={i >= baris.length}>
+                    <Image src={`/go/galeri/tp-${String(idx).padStart(2, "0")}.jpg`} alt={i < baris.length ? `Contoh template ${n}` : ""} width={432} height={540} sizes="190px" className="block h-auto w-full rounded-lg border-2 border-[#172d48] bg-white" />
+                    <p className="mt-1 text-center text-sm font-bold">{n}</p>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
         ))}
-      </ul>
-
+      </div>
+      <div className="mx-auto max-w-6xl px-5">
       <h3 className="go-hand mt-12 text-center text-3xl text-[#2563eb]">Carousel: geser slide demi slide</h3>
       <ul className="mt-5 flex snap-x gap-3 overflow-x-auto pb-3 lg:justify-center">
         {[0, 1, 2, 3, 4].map((i) => (
@@ -188,41 +219,72 @@ export function GoTemplate() {
         ))}
       </ul>
       <p className="mt-3 text-center text-[15px] text-[#4f607a]">Satu naskah carousel, berapa pun slidenya, memakai 1 kredit.</p>
+      </div>
     </section>
   );
 }
 
-export function GoHitung() {
-  const paket = [
-    { p: GO_PAKET.content, kredit: KREDIT.content, campur: CAMPURAN.content, w: "#ffffff" },
-    { p: GO_PAKET.starter, kredit: KREDIT.starter, campur: CAMPURAN.starter, w: "#d6e4ff" },
-    { p: GO_PAKET.complete, kredit: KREDIT.complete, campur: CAMPURAN.complete, w: "#cfeee0" },
-  ];
-  const perVideoBersuara = BIAYA_KREDIT.naskah + BIAYA_KREDIT.suara;
+const IKON = { wallet: Wallet, key: KeyRound, eye: Eye, shield: ShieldCheck } as const;
+
+/** Pita kepercayaan tepat di bawah hero: fakta singkat, bukan klaim. */
+export function GoTrustBar() {
+  const isi = [
+    [Wallet, "Bayar sekali, tanpa potong otomatis"],
+    [KeyRound, "Tidak minta password sosmedmu"],
+    [ShieldCheck, "Pembayaran lewat Lynk.id"],
+    [Smartphone, "Cukup browser HP, tanpa instal"],
+  ] as const;
   return (
-    <section id="hitung" className="go-section mx-auto max-w-6xl px-5 py-14">
-      <SectionHead hand="dapat berapa banyak?" title={`Sampai ${KREDIT.complete} konten AI sebulan.`} sub={`1 kredit = 1 konten berisi naskah AI (gambar, carousel, story, atau video tanpa suara). Video dengan suara narasi = ${perVideoBersuara} kredit.`} />
-      <div className="mt-10 grid gap-5 lg:grid-cols-3">
-        {paket.map(({ p, kredit, campur, w }) => (
-          <div key={p.name} className="go-card p-6" style={{ background: w }}>
-            <p className="go-hand text-2xl text-[#2563eb]">{p.name}</p>
-            <p className="text-sm font-semibold text-[#4f607a]">{p.price}{GO.period} · {kredit} kredit</p>
-            <p className="mt-4 text-[15px] font-bold">Pilih salah satu:</p>
-            <ul className="mt-2 space-y-1.5">
-              <li><b className="go-display text-2xl">{kredit}</b> gambar, carousel, atau story</li>
-              <li><b className="go-display text-2xl">{kredit}</b> video tanpa suara</li>
-              <li><b className="go-display text-2xl">{Math.floor(kredit / perVideoBersuara)}</b> video bersuara</li>
-            </ul>
-            <div className="mt-4 rounded-lg border-2 border-[#172d48] bg-[#fff1a8] p-4">
-              <p className="text-[15px] font-bold">Atau dicampur, misalnya:</p>
-              <p className="go-display text-4xl font-extrabold">{campur[0] + campur[1] + campur[2]} konten</p>
-              <p className="text-[15px] text-[#4f607a]">{campur[0]} gambar/carousel, {campur[1]} video tanpa suara, {campur[2]} video bersuara</p>
-            </div>
-          </div>
+    <section aria-label="Kenapa aman" className="border-y-2 border-[#172d48] bg-[#172d48] text-white">
+      <ul className="mx-auto grid max-w-6xl grid-cols-2 gap-x-4 gap-y-3 px-5 py-4 md:grid-cols-4">
+        {isi.map(([Ik, t]) => (
+          <li key={t} className="flex items-center gap-2.5 text-sm font-semibold sm:text-[15px]"><Ik aria-hidden className="h-5 w-5 shrink-0 text-[#ffe45e]" />{t}</li>
         ))}
+      </ul>
+    </section>
+  );
+}
+
+export function GoBanding() {
+  return (
+    <section className="go-section mx-auto max-w-5xl px-5 py-14">
+      <SectionHead hand="bedanya terasa" title="Kerja sendiri, tapi tidak sendirian." />
+      <div className="mt-10 grid gap-6 md:grid-cols-2">
+        <div className="go-card bg-white p-6">
+          <p className="text-lg font-bold text-[#4f607a]">Tanpa Go</p>
+          <ul className="mt-4 space-y-3">
+            {BANDING.tanpa.map((x) => <li key={x} className="flex gap-2.5 text-[#4f607a]"><CircleX aria-hidden className="mt-0.5 h-5 w-5 shrink-0 text-[#c2410c]" />{x}</li>)}
+          </ul>
+        </div>
+        <div className="go-card bg-[#d6e4ff] p-6">
+          <p className="text-lg font-bold text-[#2563eb]">Dengan OneBizPro Go</p>
+          <ul className="mt-4 space-y-3">
+            {BANDING.dengan.map((x) => <li key={x} className="flex gap-2.5 font-semibold"><CircleCheck aria-hidden className="mt-0.5 h-5 w-5 shrink-0 text-[#0f8a6b]" />{x}</li>)}
+          </ul>
+        </div>
       </div>
-      <p className="mx-auto mt-6 max-w-2xl text-center text-[15px] text-[#4f607a]">
-        Menulis sendiri tanpa AI tidak memakai kredit sama sekali. Meminta naskah dibuat ulang atau meminta ide dari AI juga memakai 1 kredit. Di Go Starter dan Go Complete, saldo kredit dipakai bersama Go Order dan Go Money. Kredit berlaku per bulan.
+    </section>
+  );
+}
+
+export function GoAman() {
+  return (
+    <section className="go-section mx-auto max-w-6xl px-5 py-14">
+      <SectionHead hand="tenang mencobanya" title="Aman dicoba, kamu tetap pegang kendali." />
+      <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {AMAN.map((a) => {
+          const Ik = IKON[a.ikon];
+          return (
+            <li key={a.t} className="go-card bg-white p-5">
+              <span className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#172d48] bg-[#ffe45e]"><Ik aria-hidden className="h-5 w-5" /></span>
+              <p className="mt-3 text-lg font-bold">{a.t}</p>
+              <p className="mt-1.5 text-[15px] text-[#4f607a]">{a.d}</p>
+            </li>
+          );
+        })}
+      </ul>
+      <p className="mx-auto mt-8 max-w-2xl text-center text-base text-[#4f607a]">
+        Mau lihat hasilnya dipakai sungguhan? Intip Instagram <a className="font-bold text-[#2563eb] underline" href={GO.instagramUrl} target="_blank" rel="noopener noreferrer">{GO.instagramHandle}</a>.
       </p>
     </section>
   );
@@ -232,7 +294,7 @@ export function GoKelebihan() {
   return (
     <section className="go-section mx-auto max-w-6xl px-5 py-14">
       <SectionHead hand="yang bikin ringan" title="Bukan cuma banyak pilihan." />
-      <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
         {KELEBIHAN.map((k) => (
           <li key={k.t} className="go-card bg-white p-5">
             <p className="text-lg font-bold">{k.t}</p>
@@ -344,35 +406,73 @@ export function GoPaket() {
   );
 }
 
+function KamuDapat({ pakai, total }: { pakai: { gambar: number; video: number; bersuara: number; order: number; money: number }; total: number }) {
+  const baris = [
+    [pakai.gambar, "gambar, carousel, atau story"],
+    [pakai.video, "video tanpa suara"],
+    [pakai.bersuara, "video bersuara narasi"],
+    ...(pakai.order ? [[pakai.order, "kali AI membaca chat atau bukti transfer di Go Order"]] : []),
+    ...(pakai.money ? [[pakai.money, "kali AI membaca struk atau membuat Insight di Go Money"]] : []),
+  ] as [number, string][];
+  return (
+    <div className="mt-5 rounded-xl border-2 border-[#172d48] bg-[#fff1a8] p-4">
+      <p className="text-sm font-extrabold uppercase tracking-wide">Sebulan bisa untuk</p>
+      <ul className="mt-2 space-y-1.5">
+        {baris.map(([n, l]) => (
+          <li key={l} className="flex items-baseline gap-2 leading-snug"><b className="go-display min-w-[3.4ch] text-2xl font-extrabold">{n}+</b><span>{l}</span></li>
+        ))}
+      </ul>
+      <p className="mt-3 border-t-2 border-dashed border-[#172d48]/30 pt-2 text-sm text-[#4f607a]">Semua sekaligus, dan masih ada sisa kredit untuk buat ulang atau minta ide. Bebas diatur: semuanya untuk gambar dan video tanpa suara pun bisa, <b className="text-[#172d48]">hingga {total} konten</b>.</p>
+    </div>
+  );
+}
+
 export function GoPricing() {
   const kartu = [
-    { p: GO_PAKET.content, w: "#ffffff", aksen: "#2563eb", fitur: [...PRICING_FEATURES], loc: "pricing-content" },
-    { p: GO_PAKET.starter, w: "#d6e4ff", aksen: "#2563eb", fitur: ["Semua isi Go Content", ...ORDER_FEATURES.slice(0, 4)], loc: "pricing-starter" },
-    { p: GO_PAKET.complete, w: "#cfeee0", aksen: "#0f8a6b", fitur: ["Semua isi Go Starter", ...MONEY_FEATURES.slice(0, 4)], loc: "pricing-complete" },
+    { p: GO_PAKET.content, w: "#ffffff", aksen: "#2563eb", fitur: [...PRICING_FEATURES], loc: "pricing-content", pakai: PAKAI.content, total: KREDIT.content, lencana: "Mulai di sini" },
+    { p: GO_PAKET.starter, w: "#d6e4ff", aksen: "#2563eb", fitur: ["Semua isi Go Content", ...ORDER_FEATURES.slice(0, 4)], loc: "pricing-starter", pakai: PAKAI.starter, total: KREDIT.starter, lencana: "" },
+    { p: GO_PAKET.complete, w: "#cfeee0", aksen: "#0f8a6b", fitur: ["Semua isi Go Starter", ...MONEY_FEATURES.slice(0, 4)], loc: "pricing-complete", pakai: PAKAI.complete, total: KREDIT.complete, lencana: "Paling lengkap" },
   ];
   return (
     <section id="akses" className="go-section mx-auto max-w-6xl px-5 py-14">
       <SectionHead hand="mau coba?" title="Pilih paket yang pas untukmu." sub="Akses 30 hari. Tiap tingkat sudah termasuk yang di bawahnya." />
       <div className="mt-10 grid gap-6 lg:grid-cols-3">
         {kartu.map((k) => (
-          <div key={k.p.name} className="go-card flex flex-col p-7" style={{ background: k.w }}>
-            <p className="go-hand text-2xl" style={{ color: k.aksen }}>{k.p.name}</p>
+          <div key={k.p.name} className={`go-card flex flex-col p-7 ${k.lencana === "Mulai di sini" ? "ring-4 ring-[#2563eb] ring-offset-2 ring-offset-[#fbf6ea]" : ""}`} style={{ background: k.w }}>
+            <div className="flex items-center justify-between gap-2">
+              <p className="go-hand text-2xl" style={{ color: k.aksen }}>{k.p.name}</p>
+              {k.lencana && <span className="rounded-full border-2 border-[#172d48] bg-[#ffe45e] px-3 py-0.5 text-xs font-extrabold">{k.lencana}</span>}
+            </div>
             <p className="text-sm font-semibold text-[#4f607a]">{k.p.isi}</p>
             <p className="mt-2 flex items-end gap-1">
               <span className="go-display text-5xl font-extrabold">{k.p.price}</span>
               <span className="whitespace-nowrap pb-1.5 text-[#4f607a]">{GO.period}</span>
             </p>
+            <p className="text-sm text-[#4f607a]">sekitar {perHari(k.p.price)} per hari</p>
+            <p className="mt-1 font-bold">{k.total} kredit AI per bulan</p>
+            <KamuDapat pakai={k.pakai} total={k.total} />
             <ul className="mt-5 space-y-3 text-base">
               {k.fitur.map((f) => (
                 <li key={f} className="flex gap-2.5"><span className="font-extrabold" style={{ color: k.aksen }}>&#10003;</span>{f}</li>
               ))}
-              <li className="flex gap-2.5"><span className="font-extrabold" style={{ color: k.aksen }}>&#10003;</span>{k.p.kredit}</li>
             </ul>
             <div className="mt-auto pt-6">
               <PrimaryButton href={k.p.url} location={k.loc} className="w-full !h-14 !text-lg">Langganan {k.p.name}</PrimaryButton>
             </div>
           </div>
         ))}
+      </div>
+      <div className="go-card mx-auto mt-8 max-w-3xl bg-white p-5 text-[15px]">
+        <p className="font-bold">Cara kredit dihitung</p>
+        <ul className="mt-2 grid gap-x-6 gap-y-1 text-[#4f607a] sm:grid-cols-2">
+          <li>1 naskah AI (gambar, carousel, story, video) = {BIAYA_KREDIT.naskah} kredit</li>
+          <li>Suara narasi = {BIAYA_KREDIT.suara} kredit per video</li>
+          <li>1 kali AI membaca chat, bukti transfer, atau struk = 1 kredit</li>
+          <li>1 Insight Go Money = 1 kredit</li>
+          <li>Buat ulang naskah atau minta ide = 1 kredit</li>
+          <li><b className="text-[#172d48]">Menulis dan mencatat sendiri = gratis</b></li>
+        </ul>
+        <p className="mt-2 text-[#4f607a]">Satu saldo kredit dipakai bersama semua modul di paketmu dan berlaku per bulan.</p>
       </div>
       <p className="mx-auto mt-6 max-w-2xl text-center text-[15px] text-[#4f607a]">
         Akses berlaku 30 hari sejak pembelian diverifikasi. Perpanjangan dengan membeli lagi. Kode aktivasi dikirim setelah pembayaran diverifikasi.
@@ -413,11 +513,13 @@ export function GoFinalCta() {
     <section className="bg-[#172d48]">
       <div className="mx-auto max-w-4xl px-5 py-16 text-center text-white">
         <p className="go-hand text-2xl text-[#ffe45e]">one person. one business. one AI team.</p>
-        <h2 className="mt-2 text-3xl font-extrabold sm:text-4xl">Mulai dari satu konten hari ini.</h2>
+        <h2 className="mt-2 text-3xl font-extrabold sm:text-5xl">Mulai dari satu konten hari ini.</h2>
+        <p className="mx-auto mt-4 max-w-xl text-lg text-white/85">{JUMLAH_VIDEO} jenis video unik, {JUMLAH_TEMPLATE} template gambar unik, dan AI yang menyusun naskahnya. Mulai {GO_PAKET.content.price} untuk 30 hari, sekitar {perHari(GO_PAKET.content.price)} per hari.</p>
         <div className="mt-7 flex flex-wrap justify-center gap-4">
           <GoCta href={buyHref} location="final" className="go-btn !border-[#ffe45e] !bg-[#ffe45e] !text-[#172d48] !shadow-[4px_4px_0_#2563eb]">Mulai dengan Go Content</GoCta>
           <GoCta href={GO.instagramUrl} location="final-ig" className="go-btn go-btn-ghost !border-white !bg-transparent !text-white !shadow-[4px_4px_0_#2563eb]">Ikuti {GO.instagramHandle}</GoCta>
         </div>
+        <p className="mt-6 text-sm text-white/75">Tanpa perpanjangan otomatis · Tidak minta password sosmed · Kode aktivasi dikirim setelah pembayaran diverifikasi</p>
       </div>
     </section>
   );

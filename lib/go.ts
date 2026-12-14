@@ -68,23 +68,54 @@ export const VIDEO_JENIS = [
   ["neon", "Lampu neon"], ["briefing", "Briefing data"],
 ] as const;
 
+// Angka yang ditampilkan ke pengunjung, sengaja dibulatkan ke bawah dengan tanda + (aslinya 18 jenis video dan 20 template).
+export const JUMLAH_VIDEO = "15+";
+export const JUMLAH_TEMPLATE = "20+";
+
 // 20 template Gambar dan Carousel, urutannya sama dengan berkas t-00.jpg sampai t-19.jpg.
 export const TEMPLATE_NAMA = ["Scrapbook", "Catatan tempel", "Obrolan", "Tiket", "Papan tulis", "Tegas", "Retro", "Neon", "Angka samping", "Kartu bersih", "Majalah", "Kaca", "Kutipan", "Terminal", "Blueprint", "Struk", "Checklist", "Foto di atas", "Penuh foto", "Polaroid"] as const;
 
 // Biaya kredit di aplikasi: 1 naskah AI = 1 kredit, suara narasi = 5 kredit per video. Harus sama dengan server Social.
 export const BIAYA_KREDIT = { naskah: 1, suara: 5 } as const;
-// Contoh pemakaian campuran per paket: [gambar atau carousel, video tanpa suara, video bersuara].
-export const CAMPURAN = { content: [120, 120, 10], starter: [160, 180, 10], complete: [200, 240, 10] } as const;
+// Contoh pemakaian sebulan per paket, ditulis sebagai angka minimal ("100+"). Jumlah kreditnya SELALU di bawah saldo paket
+// supaya masih ada sisa (40 kredit) untuk buat ulang dan minta ide:
+// gambar/carousel/story 1 kredit, video tanpa suara 1, video bersuara 1 + 5 = 6, satu bacaan AI di Go Order atau Go Money 1.
+// Content: 100 + 100 + 10x6 = 260 dari 300. Starter: 260 + 100 = 360 dari 400. Complete: 360 + 100 = 460 dari 500.
+export const PAKAI = {
+  content: { gambar: 100, video: 100, bersuara: 10, order: 0, money: 0 },
+  starter: { gambar: 100, video: 100, bersuara: 10, order: 100, money: 0 },
+  complete: { gambar: 100, video: 100, bersuara: 10, order: 100, money: 100 },
+} as const;
+
+// Jenis video dan template yang ditampilkan di landing (yang paling menarik); sisanya disebut namanya saja.
+export const VIDEO_TAMPIL = ["neon", "kapur", "obrolan", "cetak", "etalase", "catair", "sebelum", "hitung", "tinta", "daftar"] as const;
+// Urutan menurut daya tarik; baris pertama pita berisi 8 yang pertama. Gambarnya (t-XX.jpg) diberi isi berbeda per template.
+export const TEMPLATE_TAMPIL = ["Penuh foto", "Neon", "Papan tulis", "Tiket", "Retro", "Polaroid", "Majalah", "Catatan tempel", "Foto di atas", "Kaca", "Obrolan", "Struk", "Tegas", "Terminal", "Scrapbook"] as const;
+
+/** Harga per hari dibulatkan ke ratusan, untuk menunjukkan betapa ringannya (Rp39.000 / 30 hari = Rp1.300). */
+export const perHari = (harga: string) => {
+  const n = Number(harga.replace(/\D/g, "")) / 30;
+  return "Rp" + (Math.round(n / 100) * 100).toLocaleString("id-ID");
+};
+
+// Alasan aman mencoba. Semua sesuai cara kerja aplikasi dan FAQ: jangan menambah janji yang tidak ada (misalnya garansi uang kembali).
+export const AMAN = [
+  { ikon: "wallet", t: "Tanpa potong otomatis", d: "Bayar sekali untuk 30 hari. Tidak ada perpanjangan otomatis: kalau cocok, beli lagi; kalau tidak, berhenti saja." },
+  { ikon: "key", t: "Tidak minta password sosmed", d: "Go tidak masuk ke akun Instagram, TikTok, atau WhatsApp-mu dan tidak pernah posting sendiri. Kamu yang mengunggah." },
+  { ikon: "eye", t: "AI hanya membaca yang kamu setujui", d: "Chat, bukti transfer, dan struk baru dikirim ke AI setelah kamu setuju. Fotonya tidak disimpan aplikasi." },
+  { ikon: "shield", t: "Biaya jelas di depan", d: "1 kredit per naskah atau bacaan AI, 5 kredit per suara narasi, dan saldonya terlihat di aplikasi. Menulis sendiri selalu gratis." },
+] as const;
+
+export const BANDING = {
+  tanpa: ["Bingung mau posting apa hari ini", "Bolak-balik buka aplikasi desain, catatan, dan perekam suara", "Feed tidak seragam, warnanya beda-beda", "Jualan dicatat di chat dan ingatan", "Tidak tahu bulan ini untung atau rugi"],
+  dengan: ["Ide dan rencana 7 hari sudah tersimpan", "Naskah, desain, video, dan suara di satu aplikasi", "Semua konten ikut gaya akunmu", "Prospek, penjualan, dan tagihan tercatat rapi", "Cuan perkiraan dan balik modal terlihat jelas"],
+} as const;
 
 export const KELEBIHAN = [
-  { t: "Tulis sendiri, gratis", d: "Kredit hanya dipakai saat meminta AI. Menulis sendiri dengan kerangka yang tersedia, mengganti template, warna, dan jenis video tidak memakai kredit." },
-  { t: "Tidak perlu jago desain", d: "Pilih jenis atau template, isimu sudah ditata. Jenis video bisa dipilih otomatis mengikuti isi kontenmu." },
-  { t: "Lihat dulu sebelum memilih", d: "Tiap jenis video ditampilkan sebagai gambar contoh dari isi kontenmu sendiri." },
-  { t: "Seragam dengan gayamu", d: "Atur nama, warna, font, dan nada bicara sekali. Konten berikutnya mengikuti." },
-  { t: "Naskah sekaligus caption", d: "AI menyusun teks konten dan captionnya, lalu kamu bebas menyunting." },
-  { t: "Tidak kehabisan ide", d: "Bank ide untuk menyimpan gagasan dan kalender rencana 7 hari." },
-  { t: "Suara tanpa merekam", d: "Narasi bahasa Indonesia, pilih suara perempuan atau laki-laki. Tidak perlu mikrofon." },
-  { t: "Cukup dari HP", d: "Dibuka di browser. Hasilnya diunduh sebagai PNG, ZIP, atau MP4, atau dikirim lewat lembar bagikan HP." },
+  { t: "Tulis sendiri, gratis", d: "Kredit hanya terpakai saat meminta AI. Ganti template, warna, dan jenis video juga gratis." },
+  { t: "Tanpa jago desain", d: "Isimu langsung ditata rapi. Jenis video bisa dipilih otomatis sesuai isi." },
+  { t: "Suara tanpa merekam", d: "Narasi bahasa Indonesia, suara perempuan atau laki-laki. Tanpa mikrofon." },
+  { t: "Cukup dari HP", d: "Buka di browser, unduh PNG atau MP4, lalu bagikan ke sosmedmu." },
 ] as const;
 
 export const STEPS = [
@@ -95,11 +126,11 @@ export const STEPS = [
 
 export const PRICING_FEATURES = [
   "Gambar, Carousel, Story, video MP4 (9:16 dan 4:5), dan Sampul Highlight",
-  "18 jenis video, dengan suara narasi bahasa Indonesia bila mau",
+  "Lebih dari 15 jenis video unik, dengan suara narasi bahasa Indonesia bila mau",
   "Untuk Instagram, TikTok, Status WA, Facebook, dan YouTube Shorts",
   "AI Script untuk naskah dan caption",
   "Bank ide dan kalender rencana 7 hari",
-  "20 template berbeda, plus pilihan warna dan font",
+  "Lebih dari 20 template gambar unik, plus pilihan warna dan font",
   "Pengaturan gaya akun supaya hasil AI sesuai gayamu",
   "Akses lewat HP maupun komputer",
 ] as const;
@@ -126,6 +157,6 @@ export const FAQ = [
   { q: "Bagaimana sistem kredit AI?", a: `Satu naskah AI atau satu kali "Buat ulang" memakai 1 kredit, dan suara narasi memakai 5 kredit per video. Kredit dihitung per bulan. ${creditsText} Kalau kredit habis, kamu tetap bisa menulis sendiri dengan kerangka sesuai gaya yang dipilih, dan memakai ide yang sudah tersimpan di bank idemu.` },
   { q: "Bagaimana mendapatkan akun dan kode aktivasi?", a: "Beli lewat Lynk.id. Setelah pembayaran diverifikasi, kode aktivasi dikirim lewat WhatsApp atau email yang kamu pakai saat membeli. Di aplikasi, pilih Aktivasi akun, isi email dan kode itu, lalu buat kata sandimu sendiri. Kode hanya bisa dipakai sekali. Pengiriman kode dilakukan manual, jadi bisa butuh waktu." },
   { q: "Bagaimana cara menggunakannya?", a: "Buka aplikasi di browser HP atau komputer, isi gaya akunmu sekali (nama, warna, nada bicara), pilih jenis konten, tulis topik, tekan Buat dengan AI, pilih template, periksa hasilnya, lalu unduh atau kirim lewat lembar bagikan HP." },
-  { q: "Apakah bisa membuat video Reels, TikTok, atau Shorts?", a: "Bisa, 9:16 atau 4:5, diunduh sebagai MP4. Ada 18 jenis, dari teks bergerak, obrolan, papan kapur, sampai etalase produk, dan sebagian besar bisa diberi suara narasi bahasa Indonesia. Ini animasi dari teks dan fotomu, bukan penyuntingan klip rekamanmu. Video dibuat di browser, jadi biarkan halaman tetap terbuka. Kecepatan dan hasil bisa berbeda antar HP." },
+  { q: "Apakah bisa membuat video Reels, TikTok, atau Shorts?", a: "Bisa, 9:16 atau 4:5, diunduh sebagai MP4. Ada lebih dari 15 jenis, dari teks bergerak, obrolan, papan kapur, sampai etalase produk, dan sebagian besar bisa diberi suara narasi bahasa Indonesia. Ini animasi dari teks dan fotomu, bukan penyuntingan klip rekamanmu. Video dibuat di browser, jadi biarkan halaman tetap terbuka. Kecepatan dan hasil bisa berbeda antar HP." },
   { q: "Apakah bisa dipakai lewat HP?", a: "Bisa, aplikasinya dirancang untuk HP dan juga jalan di komputer. Fitur kirim lewat lembar bagikan bergantung pada HP dan versi aplikasi tujuanmu." },
 ] as const;

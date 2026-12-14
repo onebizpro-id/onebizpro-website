@@ -1,6 +1,7 @@
 ﻿import Link from "next/link";
 import Image from "next/image";
-import { CircleCheck, CircleX, Eye, KeyRound, ShieldCheck, Smartphone, Wallet } from "lucide-react";
+import { CircleCheck, CircleX, Eye, KeyRound, MessageCircle, ShieldCheck, Smartphone, Wallet } from "lucide-react";
+import { waLink } from "@/lib/whatsapp";
 import { AMAN, BANDING, BIAYA_KREDIT, FAQ, FORMATS, GO, GO_PAKET, KELEBIHAN, KREDIT, MONEY_FEATURES, ORDER_FEATURES, PAKAI, PLATFORMS, PRICING_FEATURES, STEPS, TEMPLATE_NAMA, TEMPLATE_TAMPIL, VIDEO_JENIS, VIDEO_TAMPIL, perHari, JUMLAH_VIDEO, JUMLAH_TEMPLATE } from "@/lib/go";
 import { Klip } from "./go-klip";
 import { GoCta } from "./go-cta";
@@ -8,6 +9,17 @@ import { GhostButton, LogoGo, Phone, PrimaryButton, SectionHead } from "./go-ui"
 
 /** Tujuan tombol "Coba / Mulai Go Content": langsung ke halaman produk Go Content di Lynk.id. */
 const buyHref = GO_PAKET.content.url;
+/** Tombol tanya dulu lewat WhatsApp, untuk pengunjung yang masih ragu sebelum membayar. */
+const waHref = waLink(GO.waPesan);
+
+function TanyaWa({ location, className = "" }: { location: string; className?: string }) {
+  return (
+    <GoCta href={waHref} location={location} className={`inline-flex items-center gap-2 font-bold text-[#0f8a6b] underline underline-offset-4 hover:text-[#0b6b53] ${className}`}>
+      <MessageCircle aria-hidden className="h-5 w-5 shrink-0" />
+      Masih ragu? Tanya dulu lewat WA
+    </GoCta>
+  );
+}
 
 export function GoNav() {
   return (
@@ -17,7 +29,6 @@ export function GoNav() {
           <LogoGo />
         </Link>
         <nav className="hidden items-center gap-6 text-sm font-semibold text-[#4f607a] md:flex" aria-label="Menu Go">
-          <a href="#topi" className="hover:text-[#172d48]">Satu orang</a>
           <a href="#video" className="hover:text-[#172d48]">Video</a>
           <a href="#template" className="hover:text-[#172d48]">Template</a>
           <a href="#akses" className="hover:text-[#172d48]">Paket</a>
@@ -25,7 +36,7 @@ export function GoNav() {
         </nav>
         <GoCta href="#akses" location="nav" className="go-btn go-btn-sm shrink-0 whitespace-nowrap">
           <span className="sm:hidden">Harga</span>
-          <span className="hidden sm:inline">Lihat paket dan harga</span>
+          <span className="hidden sm:inline">Lihat harga</span>
         </GoCta>
       </div>
     </header>
@@ -38,32 +49,31 @@ export function GoHero() {
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-12 lg:grid-cols-[1.1fr_0.9fr] lg:py-20">
         <div>
           <p className="go-hand text-2xl text-[#2563eb]">Kamu = CEO + admin + desainer + sales</p>
-          <h1 className="mt-2 text-[2.7rem] font-extrabold leading-[1.02] sm:text-6xl lg:text-[4.2rem]">
-            One Person.<br />
-            One Business.<br />
-            <span className="go-mark">One AI Team.</span>
+          <h1 className="mt-2 text-[2.5rem] font-extrabold leading-[1.05] sm:text-6xl lg:text-[4rem]">
+            Konten jualan tiap hari, <span className="go-mark">nggak perlu tampil di kamera.</span>
           </h1>
-          <p className="mt-5 text-xl font-bold">Bikin konten, catat jualan, lihat cuan. Semua dari HP.</p>
+          <p className="mt-5 text-xl font-bold">Ketik topiknya, AI bikinin naskah, gambar, sampai video. Kamu tinggal cek, terus posting.</p>
           <p className="mt-3 max-w-lg text-lg text-[#4f607a]">
-            AI membantu menyusun, <b className="text-[#172d48]">kamu yang menentukan</b>. Mulai dari <b className="text-[#172d48]">{GO_PAKET.content.price}</b> untuk akses 30 hari, <span className="go-mark font-bold text-[#172d48]">sekitar {perHari(GO_PAKET.content.price)} per hari</span>.
+            Mulai <b className="text-[#172d48]">{GO_PAKET.content.price}</b> buat 30 hari. Sehari cuma <span className="go-mark font-bold text-[#172d48]">sekitar {perHari(GO_PAKET.content.price)}</span>, semua dari HP.
           </p>
-          <p className="mt-5 text-[15px] font-semibold">Kontenmu bisa dipakai di:</p>
+          <p className="mt-5 text-[15px] font-semibold">Hasilnya bisa langsung dipakai di:</p>
           <ul className="mt-2 flex max-w-lg flex-wrap gap-2">
             {PLATFORMS.map((p) => <li key={p} className="rounded-full border-2 border-[#172d48] bg-white px-3 py-1 text-sm font-semibold">{p}</li>)}
           </ul>
           <div className="mt-7 flex flex-wrap gap-4">
-            <PrimaryButton href="#akses" location="hero-primary" className="!h-14 !px-8 !text-lg">Lihat paket dan harga</PrimaryButton>
-            <GhostButton href="#demo" location="hero-secondary" className="!h-14 !text-lg">Lihat hasilnya</GhostButton>
+            <PrimaryButton href="#akses" location="hero-primary" className="!h-14 !px-8 !text-lg">Lihat harga paket</PrimaryButton>
+            <GhostButton href="#video" location="hero-secondary" className="!h-14 !text-lg">Intip hasilnya</GhostButton>
           </div>
           <ul className="mt-6 grid max-w-lg grid-cols-3 gap-3">
-            {[[JUMLAH_VIDEO, "jenis video unik"], [JUMLAH_TEMPLATE, "template gambar unik"], [String(PLATFORMS.length), "sosmed tujuan"]].map(([n, l]) => (
+            {[[JUMLAH_VIDEO, "jenis video"], [JUMLAH_TEMPLATE, "template gambar"], [String(PLATFORMS.length), "sosmed"]].map(([n, l]) => (
               <li key={l} className="go-card bg-white px-3 py-2 text-center">
                 <p className="go-display text-3xl font-extrabold text-[#2563eb]">{n}</p>
                 <p className="text-sm font-semibold leading-tight">{l}</p>
               </li>
             ))}
           </ul>
-          <p className="mt-4 text-[15px] text-[#4f607a]">Dipakai dari browser HP. Kode aktivasi dikirim setelah pembayaran diverifikasi.</p>
+          <p className="mt-4 text-[15px] text-[#4f607a]">Cukup buka di browser HP. Kode aktivasi dikirim ke WA atau emailmu {GO.aktivasi} setelah bayar.</p>
+          <TanyaWa location="hero-wa" className="mt-3 text-[15px]" />
         </div>
 
         <div className="relative mx-auto h-[470px] w-full max-w-[440px] sm:h-[540px]">
@@ -78,7 +88,7 @@ export function GoHero() {
           </div>
           <div className="absolute bottom-0 left-0 z-20 w-[50%]">
             <div className="go-note bg-[#fff1a8]" style={{ transform: "rotate(-3deg)" }}>
-              <p className="go-note-text">semua ini dibuat dari HP, sama satu orang.</p>
+              <p className="go-note-text">semua ini dibikin dari HP, sama satu orang.</p>
             </div>
           </div>
         </div>
@@ -126,7 +136,7 @@ export function GoTopi() {
 export function GoDemo() {
   return (
     <section id="demo" className="go-section mx-auto max-w-6xl px-5 py-14">
-      <SectionHead hand="satu aplikasi, banyak bentuk" title="Video, gambar, dan carousel. Untuk semua sosmedmu." sub="Bikin di Go Content, lalu pakai di Instagram, TikTok, Status WA, Facebook, dan YouTube Shorts. Semua contoh di halaman ini keluar dari aplikasinya." />
+      <SectionHead hand="satu aplikasi, banyak bentuk" title="Video, gambar, carousel. Buat semua sosmedmu." sub="Bikin di Go Content, pakai di Instagram, TikTok, Status WA, Facebook, sampai YouTube Shorts. Semua contoh di halaman ini beneran dibikin pakai aplikasinya." />
       <ul className="mx-auto mt-8 grid max-w-4xl gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {FORMATS.map((f) => (
           <li key={f.nama} className="go-card bg-white p-4">
@@ -137,7 +147,7 @@ export function GoDemo() {
         ))}
       </ul>
 
-      <h3 className="go-hand mt-16 text-center text-3xl text-[#2563eb]">Begini tampilan di dalam aplikasinya</h3>
+      <h3 className="go-hand mt-16 text-center text-3xl text-[#2563eb]">Gini tampilannya di aplikasi</h3>
       <div className="mx-auto mt-8 grid max-w-3xl grid-cols-3 gap-4 sm:gap-8">
         {[
           ["/go/ui-isi.jpg", "Isi topik", "Layar mengisi topik konten"],
@@ -150,10 +160,10 @@ export function GoDemo() {
           </div>
         ))}
       </div>
-      <p className="mt-10 text-center text-base text-[#4f607a]">Plus AI naskah, {JUMLAH_TEMPLATE} template gambar unik, dan pengaturan gaya akun supaya semua kontenmu seragam.</p>
+      <p className="mt-10 text-center text-base text-[#4f607a]">Plus AI yang bantu nulis naskah, {JUMLAH_TEMPLATE} template gambar, dan gaya akun biar semua kontenmu seragam.</p>
       <div className="mt-8 flex flex-wrap justify-center gap-4">
         <PrimaryButton href={buyHref} location="after-demo" className="!h-14 !px-8 !text-lg">Coba Go Content</PrimaryButton>
-        <GhostButton href={GO.instagramUrl} location="after-demo-ig" className="!h-14 !text-lg">Lihat contoh di Instagram</GhostButton>
+        <GhostButton href={waHref} location="after-demo-wa" className="!h-14 !text-lg">Tanya dulu lewat WA</GhostButton>
       </div>
     </section>
   );
@@ -162,7 +172,7 @@ export function GoDemo() {
 export function GoVideo() {
   return (
     <section id="video" className="go-section mx-auto max-w-6xl px-5 py-14">
-      <SectionHead hand="konten yang paling disukai" title="Lebih dari 15 jenis video unik, tinggal pilih." sub="Tulis isinya sekali, ganti jenisnya kapan saja tanpa memakai kredit. Contoh di bawah bergerak sendiri saat terlihat, ketuk untuk berhenti atau memutar." />
+      <SectionHead hand="tinggal pilih" title="15+ jenis video, pilih yang paling cocok." sub="Tulis isinya sekali, ganti jenis videonya sesukamu tanpa nambah kredit. Contohnya gerak sendiri, ketuk buat stop atau putar lagi." />
       <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 md:grid-cols-5">
         {VIDEO_TAMPIL.map((k) => [k, VIDEO_JENIS.find(([j]) => j === k)?.[1] ?? k] as const).map(([k, n]) => (
           <li key={k}>
@@ -172,14 +182,14 @@ export function GoVideo() {
         ))}
       </ul>
       <p className="mx-auto mt-6 max-w-3xl text-center text-[15px] text-[#4f607a]">
-        <b className="text-[#172d48]">Plus {VIDEO_JENIS.length - VIDEO_TAMPIL.length} jenis lain:</b> {VIDEO_JENIS.filter(([k]) => !(VIDEO_TAMPIL as readonly string[]).includes(k)).map(([, n]) => n).join(", ")}.
+        <b className="text-[#172d48]">Masih ada {VIDEO_JENIS.length - VIDEO_TAMPIL.length} lagi:</b> {VIDEO_JENIS.filter(([k]) => !(VIDEO_TAMPIL as readonly string[]).includes(k)).map(([, n]) => n).join(", ")}.
       </p>
       <div className="go-card mx-auto mt-12 grid max-w-3xl items-center gap-6 bg-[#fff1a8] p-6 sm:grid-cols-[220px_1fr]">
         <video className="mx-auto block aspect-[9/16] w-full max-w-[220px] rounded-lg border-2 border-[#172d48] bg-white" src="/go/galeri/suara-neon.mp4" poster="/go/galeri/suara-neon.jpg" controls playsInline preload="none" aria-label="Contoh video dengan suara narasi" />
         <div>
-          <p className="go-hand text-2xl text-[#2563eb]">Nyalakan suaranya</p>
-          <h3 className="mt-1 text-xl font-bold">Video bersuara, tanpa rekam suara sendiri.</h3>
-          <p className="mt-2 text-[#4f607a]">Suara narasi bahasa Indonesia membacakan isi videomu. Pilih suara perempuan atau laki-laki, lama narasi sampai sekitar 50 detik. Memakai {BIAYA_KREDIT.suara} kredit per video.</p>
+          <p className="go-hand text-2xl text-[#2563eb]">nyalain suaranya</p>
+          <h3 className="mt-1 text-xl font-bold">Video bersuara, tanpa harus rekam suaramu.</h3>
+          <p className="mt-2 text-[#4f607a]">Ada narasi bahasa Indonesia yang bacain isi videomu. Pilih suara cewek atau cowok, panjangnya sampai sekitar 50 detik. Pakai {BIAYA_KREDIT.suara} kredit per video.</p>
         </div>
       </div>
     </section>
@@ -190,7 +200,7 @@ export function GoTemplate() {
   return (
     <section id="template" className="go-section py-14">
       <div className="mx-auto max-w-6xl px-5">
-      <SectionHead hand="gambar dan carousel" title="Lebih dari 20 template gambar unik." sub="Satu isi, banyak tampilan. Ini sebagian di antaranya. Warna dan font bisa diganti, foto produkmu bisa dipasang." />
+      <SectionHead hand="gambar dan carousel" title="20+ template gambar yang beda-beda." sub="Satu isi, banyak gaya. Ini baru sebagian. Warna dan font bisa diganti, foto produkmu juga bisa dipasang." />
       </div>
       <div className="mt-8 space-y-4">
         {[TEMPLATE_TAMPIL.slice(0, 8), TEMPLATE_TAMPIL.slice(8)].map((baris, r) => (
@@ -210,7 +220,7 @@ export function GoTemplate() {
         ))}
       </div>
       <div className="mx-auto max-w-6xl px-5">
-      <h3 className="go-hand mt-12 text-center text-3xl text-[#2563eb]">Carousel: geser slide demi slide</h3>
+      <h3 className="go-hand mt-12 text-center text-3xl text-[#2563eb]">Carousel: geser satu per satu</h3>
       <ul className="mt-5 flex snap-x gap-3 overflow-x-auto pb-3 lg:justify-center">
         {[0, 1, 2, 3, 4].map((i) => (
           <li key={i} className="w-[58%] shrink-0 snap-start sm:w-[200px]">
@@ -218,7 +228,7 @@ export function GoTemplate() {
           </li>
         ))}
       </ul>
-      <p className="mt-3 text-center text-[15px] text-[#4f607a]">Satu naskah carousel, berapa pun slidenya, memakai 1 kredit.</p>
+      <p className="mt-3 text-center text-[15px] text-[#4f607a]">Satu naskah carousel, mau berapa slide pun, cuma 1 kredit.</p>
       </div>
     </section>
   );
@@ -229,10 +239,10 @@ const IKON = { wallet: Wallet, key: KeyRound, eye: Eye, shield: ShieldCheck } as
 /** Pita kepercayaan tepat di bawah hero: fakta singkat, bukan klaim. */
 export function GoTrustBar() {
   const isi = [
-    [Wallet, "Bayar sekali, tanpa potong otomatis"],
-    [KeyRound, "Tidak minta password sosmedmu"],
-    [ShieldCheck, "Pembayaran lewat Lynk.id"],
-    [Smartphone, "Cukup browser HP, tanpa instal"],
+    [Wallet, "Sekali bayar, nggak ada tagihan nyusul"],
+    [KeyRound, "Nggak minta password sosmedmu"],
+    [ShieldCheck, "Bayarnya lewat Lynk.id"],
+    [Smartphone, "Cukup browser HP, nggak usah instal"],
   ] as const;
   return (
     <section aria-label="Kenapa aman" className="border-y-2 border-[#172d48] bg-[#172d48] text-white">
@@ -248,7 +258,7 @@ export function GoTrustBar() {
 export function GoBanding() {
   return (
     <section className="go-section mx-auto max-w-5xl px-5 py-14">
-      <SectionHead hand="bedanya terasa" title="Kerja sendiri, tapi tidak sendirian." />
+      <SectionHead hand="kerasa bedanya" title="Kerja sendiri, tapi nggak sendirian." />
       <div className="mt-10 grid gap-6 md:grid-cols-2">
         <div className="go-card bg-white p-6">
           <p className="text-lg font-bold text-[#4f607a]">Tanpa Go</p>
@@ -257,7 +267,7 @@ export function GoBanding() {
           </ul>
         </div>
         <div className="go-card bg-[#d6e4ff] p-6">
-          <p className="text-lg font-bold text-[#2563eb]">Dengan OneBizPro Go</p>
+          <p className="text-lg font-bold text-[#2563eb]">Pakai OneBizPro Go</p>
           <ul className="mt-4 space-y-3">
             {BANDING.dengan.map((x) => <li key={x} className="flex gap-2.5 font-semibold"><CircleCheck aria-hidden className="mt-0.5 h-5 w-5 shrink-0 text-[#0f8a6b]" />{x}</li>)}
           </ul>
@@ -270,7 +280,7 @@ export function GoBanding() {
 export function GoAman() {
   return (
     <section className="go-section mx-auto max-w-6xl px-5 py-14">
-      <SectionHead hand="tenang mencobanya" title="Aman dicoba, kamu tetap pegang kendali." />
+      <SectionHead hand="santai aja nyobanya" title="Aman dicoba, kendali tetap di kamu." />
       <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {AMAN.map((a) => {
           const Ik = IKON[a.ikon];
@@ -283,8 +293,8 @@ export function GoAman() {
           );
         })}
       </ul>
-      <p className="mx-auto mt-8 max-w-2xl text-center text-base text-[#4f607a]">
-        Mau lihat hasilnya dipakai sungguhan? Intip Instagram <a className="font-bold text-[#2563eb] underline" href={GO.instagramUrl} target="_blank" rel="noopener noreferrer">{GO.instagramHandle}</a>.
+      <p className="mx-auto mt-8 max-w-2xl text-center text-base">
+        <TanyaWa location="aman-wa" />
       </p>
     </section>
   );
@@ -293,7 +303,7 @@ export function GoAman() {
 export function GoKelebihan() {
   return (
     <section className="go-section mx-auto max-w-6xl px-5 py-14">
-      <SectionHead hand="yang bikin ringan" title="Bukan cuma banyak pilihan." />
+      <SectionHead hand="yang bikin enteng" title="Banyak pilihan, tetap gampang." />
       <ul className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
         {KELEBIHAN.map((k) => (
           <li key={k.t} className="go-card bg-white p-5">
@@ -309,7 +319,7 @@ export function GoKelebihan() {
 export function GoSteps() {
   return (
     <section className="go-section mx-auto max-w-5xl px-5 py-14">
-      <SectionHead hand="caranya gampang" title="Tiga langkah, dari HP." />
+      <SectionHead hand="gampang kok" title="Tiga langkah, semua dari HP." />
       <div className="mt-10 grid items-center gap-10 md:grid-cols-[1fr_240px]">
         <ol className="space-y-6">
           {STEPS.map((s) => (
@@ -331,7 +341,7 @@ export function GoSteps() {
 export function GoModul() {
   return (
     <section id="modul" className="go-section mx-auto max-w-6xl px-5 py-14">
-      <SectionHead hand="setelah konten, lanjut jualan" title="Dari konten, ke jualan, ke cuan." sub="Go Order dan Go Money terhubung dengan Go Content, dan sudah ada di paket Go Starter dan Go Complete." />
+      <SectionHead hand="habis konten, lanjut jualan" title="Dari konten, ke orderan, ke cuan." sub="Go Order dan Go Money nyambung sama Go Content, dan udah ada di paket Go Starter dan Go Complete." />
       <ol className="mx-auto mt-10 grid max-w-3xl grid-cols-3 items-start gap-3 sm:gap-8">
         {[
           { n: "1", t: "Bikin konten", d: "Go Content", src: "/go/ui-tampil.jpg", w: 720, h: 1548, alt: "Layar Go Content: pratinjau Carousel dan pilihan template" },
@@ -345,7 +355,7 @@ export function GoModul() {
           </li>
         ))}
       </ol>
-      <p className="mx-auto mt-4 max-w-xl text-center text-sm text-[#4f607a]">Tangkapan layar asli aplikasi, memakai data contoh.</p>
+      <p className="mx-auto mt-4 max-w-xl text-center text-sm text-[#4f607a]">Tangkapan layar asli aplikasinya, pakai data contoh.</p>
       <div className="mt-12 grid gap-6 md:grid-cols-2">
         <div className="go-card bg-[#d6e4ff] p-7">
           <p className="go-hand text-2xl text-[#2563eb]">Go Order</p>
@@ -357,12 +367,12 @@ export function GoModul() {
             <Phone src="/go/app-order-penjualan.jpg" w={780} h={1688} alt="Daftar penjualan Go Order dengan status Lunas, Dibayar sebagian, dan Belum dibayar" />
             <Phone src="/go/app-order-chat.jpg" w={780} h={1688} alt="Form prospek di Go Order yang terisi otomatis dari chat dan siap dicek" />
           </div>
-          <p className="mt-3 text-[13px] text-[#4f607a]">Kiri: daftar penjualan dan tagihan. Kanan: data prospek diisi AI dari chat, kamu cek sebelum menyimpan.</p>
+          <p className="mt-3 text-[13px] text-[#4f607a]">Kiri: daftar penjualan dan tagihan. Kanan: data calon pembeli diisi AI dari chat, kamu cek dulu sebelum simpan.</p>
           <span className="go-stamp mt-5 inline-block text-[#2563eb]">Ada di Go Starter dan Go Complete</span>
         </div>
         <div className="go-card bg-[#cfeee0] p-7">
           <p className="go-hand text-2xl text-[#0f8a6b]">Go Money</p>
-          <p className="mt-1 text-lg font-bold">Tahu untung atau rugi, dan kapan balik modal.</p>
+          <p className="mt-1 text-lg font-bold">Tahu untung rugi, dan kapan balik modal.</p>
           <ul className="mt-4 space-y-2.5 text-base">
             {MONEY_FEATURES.map((f) => <li key={f} className="flex gap-2.5"><span className="font-extrabold text-[#0f8a6b]">&#10003;</span>{f}</li>)}
           </ul>
@@ -370,13 +380,13 @@ export function GoModul() {
             <Phone src="/go/app-money-laporan.jpg" w={780} h={1688} alt="Laporan Go Money: penjualan, HPP, biaya, dan cuan perkiraan bulan ini" />
             <Phone src="/go/app-money-insight.jpg" w={780} h={1688} alt="Insight Go Money: ringkasan dan temuan AI dari laporan bulan ini" />
           </div>
-          <p className="mt-3 text-[13px] text-[#4f607a]">Kiri: laporan cuan dan balik modal. Kanan: Insight AI menjelaskan laporanmu dengan bahasa sehari-hari.</p>
-          <p className="mt-4 text-[15px] text-[#4f607a]">Ini perkiraan dari catatanmu, bukan pembukuan resmi atau perhitungan pajak. Belum untuk stok barang atau banyak rekening.</p>
+          <p className="mt-3 text-[13px] text-[#4f607a]">Kiri: laporan cuan dan balik modal. Kanan: Insight AI jelasin laporanmu pakai bahasa sehari-hari.</p>
+          <p className="mt-4 text-[15px] text-[#4f607a]">Ini perkiraan dari catatanmu ya, bukan pembukuan resmi atau hitungan pajak. Belum bisa buat stok barang atau banyak rekening.</p>
           <span className="go-stamp mt-4 inline-block text-[#0f8a6b]">Ada di Go Complete</span>
         </div>
       </div>
       <p className="mx-auto mt-8 max-w-2xl text-center text-base text-[#4f607a]">
-        AI di Go Order dan Go Money hanya <b className="text-[#172d48]">membaca dan menjelaskan</b>. Chat, foto, dan struk baru dibaca setelah kamu setuju, hasilnya selalu kamu cek sebelum disimpan, dan uang baru dicatat masuk setelah kamu memastikan.
+        AI di Go Order dan Go Money cuma <b className="text-[#172d48]">bantu baca dan jelasin</b>. Chat, foto, dan struk baru dibaca kalau kamu setuju, hasilnya kamu cek dulu, dan uang baru tercatat masuk setelah kamu pastikan.
       </p>
     </section>
   );
@@ -416,13 +426,13 @@ function KamuDapat({ pakai, total }: { pakai: { gambar: number; video: number; b
   ] as [number, string][];
   return (
     <div className="mt-5 rounded-xl border-2 border-[#172d48] bg-[#fff1a8] p-4">
-      <p className="text-sm font-extrabold uppercase tracking-wide">Sebulan bisa untuk</p>
+      <p className="text-sm font-extrabold uppercase tracking-wide">Sebulan bisa buat</p>
       <ul className="mt-2 space-y-1.5">
         {baris.map(([n, l]) => (
           <li key={l} className="flex items-baseline gap-2 leading-snug"><b className="go-display min-w-[3.4ch] text-2xl font-extrabold">{n}+</b><span>{l}</span></li>
         ))}
       </ul>
-      <p className="mt-3 border-t-2 border-dashed border-[#172d48]/30 pt-2 text-sm text-[#4f607a]">Semua sekaligus, dan masih ada sisa kredit untuk buat ulang atau minta ide. Bebas diatur: semuanya untuk gambar dan video tanpa suara pun bisa, <b className="text-[#172d48]">hingga {total} konten</b>.</p>
+      <p className="mt-3 border-t-2 border-dashed border-[#172d48]/30 pt-2 text-sm text-[#4f607a]">Semuanya sekaligus, dan masih ada sisa kredit buat bikin ulang atau minta ide. Mau dipakai semua buat gambar dan video tanpa suara juga bisa, <b className="text-[#172d48]">sampai {total} konten</b>.</p>
     </div>
   );
 }
@@ -435,7 +445,7 @@ export function GoPricing() {
   ];
   return (
     <section id="akses" className="go-section mx-auto max-w-6xl px-5 py-14">
-      <SectionHead hand="mau coba?" title="Pilih paket yang pas untukmu." sub="Akses 30 hari. Tiap tingkat sudah termasuk yang di bawahnya." />
+      <SectionHead hand="yuk mulai" title="Pilih paket yang pas buat kamu." sub="Akses 30 hari. Paket yang lebih tinggi udah termasuk isi paket di bawahnya." />
       <div className="mt-10 grid gap-6 lg:grid-cols-3">
         {kartu.map((k) => (
           <div key={k.p.name} className={`go-card flex flex-col p-7 ${k.lencana === "Mulai di sini" ? "ring-4 ring-[#2563eb] ring-offset-2 ring-offset-[#fbf6ea]" : ""}`} style={{ background: k.w }}>
@@ -457,26 +467,27 @@ export function GoPricing() {
               ))}
             </ul>
             <div className="mt-auto pt-6">
-              <PrimaryButton href={k.p.url} location={k.loc} className="w-full !h-14 !text-lg">Langganan {k.p.name}</PrimaryButton>
+              <PrimaryButton href={k.p.url} location={k.loc} className="w-full !h-14 !text-lg">Beli {k.p.name}</PrimaryButton>
             </div>
           </div>
         ))}
       </div>
       <div className="go-card mx-auto mt-8 max-w-3xl bg-white p-5 text-[15px]">
-        <p className="font-bold">Cara kredit dihitung</p>
+        <p className="font-bold">Hitungan kreditnya</p>
         <ul className="mt-2 grid gap-x-6 gap-y-1 text-[#4f607a] sm:grid-cols-2">
           <li>1 naskah AI (gambar, carousel, story, video) = {BIAYA_KREDIT.naskah} kredit</li>
           <li>Suara narasi = {BIAYA_KREDIT.suara} kredit per video</li>
           <li>1 kali AI membaca chat, bukti transfer, atau struk = 1 kredit</li>
           <li>1 Insight Go Money = 1 kredit</li>
-          <li>Buat ulang naskah atau minta ide = 1 kredit</li>
-          <li><b className="text-[#172d48]">Menulis dan mencatat sendiri = gratis</b></li>
+          <li>Bikin ulang naskah atau minta ide = 1 kredit</li>
+          <li><b className="text-[#172d48]">Nulis dan catat sendiri = gratis</b></li>
         </ul>
-        <p className="mt-2 text-[#4f607a]">Satu saldo kredit dipakai bersama semua modul di paketmu dan berlaku per bulan.</p>
+        <p className="mt-2 text-[#4f607a]">Satu saldo kredit dipakai bareng semua modul di paketmu, berlaku per bulan.</p>
       </div>
       <p className="mx-auto mt-6 max-w-2xl text-center text-[15px] text-[#4f607a]">
-        Akses berlaku 30 hari sejak pembelian diverifikasi. Perpanjangan dengan membeli lagi. Kode aktivasi dikirim setelah pembayaran diverifikasi.
+        Akses aktif 30 hari sejak pembayaranmu dicek. Mau lanjut? Tinggal beli lagi. Kode aktivasi dikirim ke WA atau emailmu {GO.aktivasi} setelah bayar.
       </p>
+      <p className="mt-4 text-center text-[15px]"><TanyaWa location="pricing-wa" /></p>
     </section>
   );
 }
@@ -484,7 +495,7 @@ export function GoPricing() {
 export function GoFaq() {
   return (
     <section id="faq" className="go-section mx-auto max-w-3xl px-5 py-14">
-      <SectionHead title="Pertanyaan yang sering muncul" />
+      <SectionHead title="Yang sering ditanya" />
       <div className="go-faq mt-8">
         {FAQ.slice(0, 6).map((f) => (
           <details key={f.q}>
@@ -493,7 +504,7 @@ export function GoFaq() {
           </details>
         ))}
         <details>
-          <summary>Pertanyaan lainnya ({FAQ.length - 6})</summary>
+          <summary>Pertanyaan lain ({FAQ.length - 6})</summary>
           <div className="mt-2 space-y-3">
             {FAQ.slice(6).map((f) => (
               <details key={f.q}>
@@ -514,12 +525,12 @@ export function GoFinalCta() {
       <div className="mx-auto max-w-4xl px-5 py-16 text-center text-white">
         <p className="go-hand text-2xl text-[#ffe45e]">one person. one business. one AI team.</p>
         <h2 className="mt-2 text-3xl font-extrabold sm:text-5xl">Mulai dari satu konten hari ini.</h2>
-        <p className="mx-auto mt-4 max-w-xl text-lg text-white/85">{JUMLAH_VIDEO} jenis video unik, {JUMLAH_TEMPLATE} template gambar unik, dan AI yang menyusun naskahnya. Mulai {GO_PAKET.content.price} untuk 30 hari, sekitar {perHari(GO_PAKET.content.price)} per hari.</p>
+        <p className="mx-auto mt-4 max-w-xl text-lg text-white/85">{JUMLAH_VIDEO} jenis video, {JUMLAH_TEMPLATE} template gambar, dan AI yang bantu nulis naskahnya. Mulai {GO_PAKET.content.price} buat 30 hari, sekitar {perHari(GO_PAKET.content.price)} sehari.</p>
         <div className="mt-7 flex flex-wrap justify-center gap-4">
-          <GoCta href={buyHref} location="final" className="go-btn !border-[#ffe45e] !bg-[#ffe45e] !text-[#172d48] !shadow-[4px_4px_0_#2563eb]">Mulai dengan Go Content</GoCta>
-          <GoCta href={GO.instagramUrl} location="final-ig" className="go-btn go-btn-ghost !border-white !bg-transparent !text-white !shadow-[4px_4px_0_#2563eb]">Ikuti {GO.instagramHandle}</GoCta>
+          <GoCta href={buyHref} location="final" className="go-btn !border-[#ffe45e] !bg-[#ffe45e] !text-[#172d48] !shadow-[4px_4px_0_#2563eb]">Mulai pakai Go Content</GoCta>
+          <GoCta href={waHref} location="final-wa" className="go-btn go-btn-ghost !border-white !bg-transparent !text-white !shadow-[4px_4px_0_#2563eb]">Tanya dulu lewat WA</GoCta>
         </div>
-        <p className="mt-6 text-sm text-white/75">Tanpa perpanjangan otomatis · Tidak minta password sosmed · Kode aktivasi dikirim setelah pembayaran diverifikasi</p>
+        <p className="mt-6 text-sm text-white/75">Nggak ada tagihan nyusul · Nggak minta password sosmed · Kode aktivasi {GO.aktivasi}</p>
       </div>
     </section>
   );

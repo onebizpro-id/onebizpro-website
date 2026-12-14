@@ -17,6 +17,10 @@ export const GO = {
   instagramHandle: "@onebizpro.go",
   // Jumlah kredit AI Go Content per bulan; harus sama dengan kuota bawaan di aplikasi.
   credits: "300",
+  // Janji waktu kirim kode aktivasi, dikonfirmasi pemilik 14 Des 2026. Ubah di sini bila prosesnya berubah.
+  aktivasi: "maksimal 1x24 jam",
+  // Pesan pembuka tombol "Tanya lewat WA" (nomor dari lib/whatsapp.ts).
+  waPesan: "Halo kak, aku mau tanya soal OneBizPro Go dulu",
 } as const;
 
 // Tiga paket di Lynk.id, saling bertingkat dan tidak dijual terpisah: Go Order butuh Go Content, Go Money butuh Go Order.
@@ -31,21 +35,21 @@ export const GO_PAKET = {
 } as const;
 
 export const ORDER_FEATURES = [
-  "Catat prospek, ubah jadi pelanggan, dan catat penjualan dalam satu alur",
-  "Produk dan harga diisi sekali, mencatat penjualan tinggal ketuk",
-  "Pembayaran penuh atau sebagian, dan tagihan yang belum lunas tidak terlewat",
-  "Baca chat atau foto bukti transfer dengan AI untuk mengisi data: kamu yang mengecek dan menyimpan",
-  "Lihat konten mana yang membawa penjualan",
-  "Rekap per periode dan ekspor CSV",
+  "Catat calon pembeli sampai jadi pelanggan, plus penjualannya, di satu tempat",
+  "Isi produk dan harga sekali, catat penjualan tinggal ketuk",
+  "Lunas atau baru DP, tagihan yang belum beres nggak bakal kelewat",
+  "Tempel chat atau foto bukti transfer, AI bantu isi datanya. Kamu cek dulu sebelum disimpan",
+  "Kelihatan konten mana yang bikin orang beli",
+  "Rekap per periode, bisa diekspor ke CSV",
 ] as const;
 
 export const MONEY_FEATURES = [
-  "Catat pengeluaran rutin, operasional, dan sekali bayar, atau foto struknya",
-  "Catat pemasukan di luar penjualan",
-  "Cuan perkiraan bulan ini, balik modal, dan harga minimal supaya tidak rugi",
-  "Isi modal per produk sekali, laporan menghitung HPP dan cuannya",
-  "Insight AI yang menjelaskan laporanmu dengan bahasa sehari-hari",
-  "Ekspor CSV untuk akuntan",
+  "Catat pengeluaran rutin, operasional, atau sekali bayar. Bisa juga foto struknya",
+  "Catat pemasukan di luar jualan",
+  "Lihat perkiraan cuan bulan ini, kapan balik modal, dan harga minimal biar nggak rugi",
+  "Isi modal per produk sekali, laporan langsung ngitung HPP dan cuannya",
+  "AI jelasin laporanmu pakai bahasa sehari-hari",
+  "Bisa diekspor ke CSV buat akuntan",
 ] as const;
 
 // Tujuan konten Go Content; harus sama dengan pilihan "Mau bikin apa?" di aplikasi. Unggahnya manual oleh pengguna.
@@ -99,64 +103,66 @@ export const perHari = (harga: string) => {
 };
 
 // Alasan aman mencoba. Semua sesuai cara kerja aplikasi dan FAQ: jangan menambah janji yang tidak ada (misalnya garansi uang kembali).
+// Gaya bahasa halaman: santai ala Gen Z dan milenial, kalimat pendek, tetap jelas dan tanpa klaim baru.
 export const AMAN = [
-  { ikon: "wallet", t: "Tanpa potong otomatis", d: "Bayar sekali untuk 30 hari. Tidak ada perpanjangan otomatis: kalau cocok, beli lagi; kalau tidak, berhenti saja." },
-  { ikon: "key", t: "Tidak minta password sosmed", d: "Go tidak masuk ke akun Instagram, TikTok, atau WhatsApp-mu dan tidak pernah posting sendiri. Kamu yang mengunggah." },
-  { ikon: "eye", t: "AI hanya membaca yang kamu setujui", d: "Chat, bukti transfer, dan struk baru dikirim ke AI setelah kamu setuju. Fotonya tidak disimpan aplikasi." },
-  { ikon: "shield", t: "Biaya jelas di depan", d: "1 kredit per naskah atau bacaan AI, 5 kredit per suara narasi, dan saldonya terlihat di aplikasi. Menulis sendiri selalu gratis." },
+  { ikon: "wallet", t: "Sekali bayar, nggak ada tagihan nyusul", d: "Bayar sekali buat 30 hari. Nggak ada perpanjangan otomatis. Cocok? Beli lagi. Nggak cocok? Ya udah, berhenti aja." },
+  { ikon: "key", t: "Nggak minta password sosmed", d: "Go nggak masuk ke akun Instagram, TikTok, atau WA kamu, dan nggak pernah posting sendiri. Yang upload tetap kamu." },
+  { ikon: "eye", t: "AI cuma baca yang kamu izinkan", d: "Chat, bukti transfer, atau struk baru dikirim ke AI kalau kamu setuju. Fotonya juga nggak disimpan di aplikasi." },
+  { ikon: "shield", t: "Biayanya kelihatan dari awal", d: "1 kredit tiap minta AI nulis atau baca, 5 kredit buat suara narasi. Sisa kredit kelihatan di aplikasi, dan nulis sendiri selalu gratis." },
 ] as const;
 
 export const BANDING = {
-  tanpa: ["Bingung mau posting apa hari ini", "Bolak-balik buka aplikasi desain, catatan, dan perekam suara", "Feed tidak seragam, warnanya beda-beda", "Jualan dicatat di chat dan ingatan", "Tidak tahu bulan ini untung atau rugi"],
-  dengan: ["Ide dan rencana 7 hari sudah tersimpan", "Naskah, desain, video, dan suara di satu aplikasi", "Semua konten ikut gaya akunmu", "Prospek, penjualan, dan tagihan tercatat rapi", "Cuan perkiraan dan balik modal terlihat jelas"],
+  tanpa: ["Bengong mau posting apa hari ini", "Bolak-balik buka aplikasi desain, catatan, sama perekam suara", "Warna feed beda-beda, nggak nyambung", "Orderan cuma ada di chat sama ingatan", "Akhir bulan nggak tahu untung atau rugi"],
+  dengan: ["Ide dan rencana 7 hari udah siap", "Naskah, desain, video, dan suara di satu aplikasi", "Semua konten ikut gaya akunmu", "Calon pembeli, orderan, dan tagihan tercatat rapi", "Perkiraan cuan dan balik modal kelihatan jelas"],
 } as const;
 
 export const KELEBIHAN = [
-  { t: "Tulis sendiri, gratis", d: "Kredit hanya terpakai saat meminta AI. Ganti template, warna, dan jenis video juga gratis." },
-  { t: "Tanpa jago desain", d: "Isimu langsung ditata rapi. Jenis video bisa dipilih otomatis sesuai isi." },
-  { t: "Suara tanpa merekam", d: "Narasi bahasa Indonesia, suara perempuan atau laki-laki. Tanpa mikrofon." },
-  { t: "Cukup dari HP", d: "Buka di browser, unduh PNG atau MP4, lalu bagikan ke sosmedmu." },
+  { t: "Nulis sendiri? Gratis", d: "Kredit cuma kepakai kalau kamu minta AI. Ganti template, warna, atau jenis video juga gratis." },
+  { t: "Nggak harus jago desain", d: "Isimu langsung ditata rapi. Jenis videonya bahkan bisa dipilihin sesuai isi." },
+  { t: "Ada suaranya, tanpa rekaman", d: "Narasi bahasa Indonesia, pilih suara cewek atau cowok. Nggak perlu mic." },
+  { t: "Cukup pakai HP", d: "Buka di browser, unduh gambar atau videonya, terus share ke sosmed." },
 ] as const;
 
 export const STEPS = [
-  { n: 1, title: "Pilih ide atau tulis topikmu", desc: "Pilih Gambar, Carousel, Story, Video, atau Sampul Highlight, lalu pilih ide dari bank idemu atau ketik topik sendiri." },
-  { n: 2, title: "AI menyusun, kamu yang menentukan", desc: "Naskah dan caption dibuat sesuai gaya akunmu. Pilih template, ubah teks, foto, atau urutan." },
-  { n: 3, title: "Unduh, lalu kamu yang posting", desc: "Unduh PNG, ZIP, atau MP4, atau kirim lewat lembar bagikan HP. Kamu yang menekan unggah di Instagram, TikTok, WhatsApp, Facebook, atau YouTube." },
+  { n: 1, title: "Pilih mau bikin apa", desc: "Gambar, carousel, story, video, atau sampul highlight. Ambil ide dari bank idemu, atau ketik topik sendiri." },
+  { n: 2, title: "AI nyusun, kamu yang mutusin", desc: "Naskah dan caption dibikin sesuai gaya akunmu. Mau ganti template, teks, foto, atau urutannya? Bebas." },
+  { n: 3, title: "Unduh, terus posting sendiri", desc: "Simpan jadi PNG, ZIP, atau MP4, atau langsung share dari HP. Kamu yang pencet upload di Instagram, TikTok, WA, Facebook, atau YouTube." },
 ] as const;
 
 export const PRICING_FEATURES = [
-  "Gambar, Carousel, Story, video MP4 (9:16 dan 4:5), dan Sampul Highlight",
-  "Lebih dari 15 jenis video unik, dengan suara narasi bahasa Indonesia bila mau",
-  "Untuk Instagram, TikTok, Status WA, Facebook, dan YouTube Shorts",
-  "AI Script untuk naskah dan caption",
-  "Bank ide dan kalender rencana 7 hari",
-  "Lebih dari 20 template gambar unik, plus pilihan warna dan font",
-  "Pengaturan gaya akun supaya hasil AI sesuai gayamu",
-  "Akses lewat HP maupun komputer",
+  "Gambar, carousel, story, video MP4 (9:16 dan 4:5), sampai sampul highlight",
+  "15+ jenis video, bisa pakai suara narasi bahasa Indonesia",
+  "Siap dipakai di Instagram, TikTok, Status WA, Facebook, dan YouTube Shorts",
+  "AI bantu tulis naskah dan caption",
+  "Bank ide dan rencana konten 7 hari",
+  "20+ template gambar, warna dan fontnya bisa diganti",
+  "Atur gaya akun sekali, hasil AI ngikutin gayamu",
+  "Bisa dari HP atau komputer",
 ] as const;
 
-const creditsText = `${GO_PAKET.content.name} ${KREDIT.content} kredit per bulan, ${GO_PAKET.starter.name} ${KREDIT.starter}, dan ${GO_PAKET.complete.name} ${KREDIT.complete}. Di Go Starter dan Go Complete, satu saldo itu dipakai bersama semua modul di paketmu.`;
+const creditsText = `${GO_PAKET.content.name} dapat ${KREDIT.content} kredit per bulan, ${GO_PAKET.starter.name} ${KREDIT.starter}, dan ${GO_PAKET.complete.name} ${KREDIT.complete}. Di Go Starter dan Go Complete, satu saldo itu dipakai bareng semua modul di paketmu.`;
 
-const priceText = `${GO_PAKET.content.name} ${GO_PAKET.content.price}, ${GO_PAKET.starter.name} (${GO_PAKET.starter.isi}) ${GO_PAKET.starter.price}, dan ${GO_PAKET.complete.name} (${GO_PAKET.complete.isi}) ${GO_PAKET.complete.price}. Masing-masing untuk akses 30 hari.`;
+const priceText = `${GO_PAKET.content.name} ${GO_PAKET.content.price}, ${GO_PAKET.starter.name} (${GO_PAKET.starter.isi}) ${GO_PAKET.starter.price}, dan ${GO_PAKET.complete.name} (${GO_PAKET.complete.isi}) ${GO_PAKET.complete.price}. Masing-masing buat akses 30 hari.`;
 
 export const FAQ = [
-  { q: "Apa itu OneBizPro Go?", a: "OneBizPro Go adalah AI Assistant untuk one-person business: satu orang yang menjalankan bisnisnya sendiri. Ada tiga modul: Go Content (bikin konten), Go Order (catat jualan), dan Go Money (catat pengeluaran dan lihat cuan). Semuanya sudah bisa dipakai lewat tiga paket: Go Content, Go Starter, dan Go Complete." },
-  { q: "Apa itu Go Content?", a: "Go Content adalah AI Content Studio untuk membuat konten promosi: Gambar, Carousel, Story, video, dan Sampul Highlight, dengan bantuan AI untuk naskah dan caption." },
-  { q: "Bisa dipakai untuk media sosial apa saja?", a: `${FORMATS.map((f) => `${f.nama}: ${f.tujuan}`).join(". ")}. Hasilnya kamu unduh atau bagikan, lalu kamu sendiri yang mengunggah.` },
-  { q: "Apa itu Go Order dan Go Money?", a: "Go Order membantu mencatat prospek, pelanggan, penjualan, pembayaran, dan tagihan. Go Money membantu mencatat pengeluaran dan pemasukan, lalu menghitung cuan perkiraan, balik modal, dan harga minimal. Keduanya terhubung ke Go Content: kamu bisa melihat konten mana yang membawa penjualan." },
-  { q: "Apa bedanya ketiga paket?", a: "Paketnya bertingkat. Go Content (Rp39.000): membuat konten. Go Starter (Rp49.000): Go Content ditambah Go Order untuk mencatat jualan. Go Complete (Rp59.000): Go Starter ditambah Go Money untuk mencatat pengeluaran dan melihat cuan. Tiap tingkat sudah termasuk yang di bawahnya." },
-  { q: "Bisakah membeli Go Order atau Go Money saja?", a: "Tidak. Paketnya saling bertingkat dan tidak berdiri sendiri: Go Order butuh Go Content, dan Go Money butuh Go Order. Penjualan di Go Order adalah dasar hitungan di Go Money, jadi keduanya tidak dijual terpisah." },
-  { q: "Di mana membeli Go Order dan Go Money?", a: "Lewat Lynk.id: Go Starter sudah berisi Go Order, dan Go Complete berisi Go Order dan Go Money. Kabar terbaru ada di Instagram " + GO.instagramHandle + "." },
-  { q: "Apakah kredit AI-nya terpisah?", a: `Tidak. Kredit AI berupa satu saldo per bulan yang dipakai bersama semua modul di paketmu: ${GO_PAKET.content.name} ${KREDIT.content}, ${GO_PAKET.starter.name} ${KREDIT.starter}, dan ${GO_PAKET.complete.name} ${KREDIT.complete}. Mengisi manual selalu gratis.` },
-  { q: "Apa yang dikirim ke AI, dan apakah disimpan?", a: "Hanya yang kamu minta dibaca: teks chat, foto bukti transfer atau struk, atau angka laporan untuk Insight. Kamu menyetujuinya sebelum dikirim. AI hanya membaca dan menjelaskan; ia tidak menyimpan atau mengirim apa pun, dan fotonya tidak disimpan oleh aplikasi. Hasilnya selalu kamu cek sebelum disimpan." },
-  { q: "Apakah Go Money pembukuan resmi?", a: "Bukan. Go Money memberi perkiraan dari catatanmu: cuan, balik modal, dan harga minimal. Ia tidak untuk laporan pajak, stok barang, resep, utang ke pemasok, atau banyak rekening. Hasilnya bisa diekspor ke CSV untuk dikirim ke akuntan." },
-  { q: "Apakah Go Content sudah AI Agent yang bekerja otomatis?", a: "Belum. Go Content membantu menyusun naskah dan tampilan konten saat kamu memintanya. Kamu yang memutuskan, menyunting, dan mengunggah. Tidak ada posting otomatis ke media sosial mana pun." },
-  { q: "Siapa yang cocok memakainya?", a: "Online seller, creatorpreneur, freelancer, penyedia jasa, dan pemilik usaha kecil yang mengelola media sosialnya sendiri. Go Order dan Go Money cocok untuk kreator, penjual online, dan bisnis jasa dengan biaya yang jelas. Tim kecil juga boleh memakainya." },
-  { q: "Berapa harganya?", a: priceText },
-  { q: "Berapa lama masa akses?", a: "Akses berlaku 30 hari sejak pembelianmu diverifikasi. Perpanjangan dilakukan dengan membeli lagi. Belum ada perpanjangan otomatis." },
-  { q: "Bagaimana sistem kredit AI?", a: `Satu naskah AI atau satu kali "Buat ulang" memakai 1 kredit, dan suara narasi memakai 5 kredit per video. Kredit dihitung per bulan. ${creditsText} Kalau kredit habis, kamu tetap bisa menulis sendiri dengan kerangka sesuai gaya yang dipilih, dan memakai ide yang sudah tersimpan di bank idemu.` },
-  { q: "Bagaimana mendapatkan akun dan kode aktivasi?", a: "Beli lewat Lynk.id. Setelah pembayaran diverifikasi, kode aktivasi dikirim lewat WhatsApp atau email yang kamu pakai saat membeli. Di aplikasi, pilih Aktivasi akun, isi email dan kode itu, lalu buat kata sandimu sendiri. Kode hanya bisa dipakai sekali. Pengiriman kode dilakukan manual, jadi bisa butuh waktu." },
-  { q: "Bagaimana cara menggunakannya?", a: "Buka aplikasi di browser HP atau komputer, isi gaya akunmu sekali (nama, warna, nada bicara), pilih jenis konten, tulis topik, tekan Buat dengan AI, pilih template, periksa hasilnya, lalu unduh atau kirim lewat lembar bagikan HP." },
-  { q: "Apakah bisa membuat video Reels, TikTok, atau Shorts?", a: "Bisa, 9:16 atau 4:5, diunduh sebagai MP4. Ada lebih dari 15 jenis, dari teks bergerak, obrolan, papan kapur, sampai etalase produk, dan sebagian besar bisa diberi suara narasi bahasa Indonesia. Ini animasi dari teks dan fotomu, bukan penyuntingan klip rekamanmu. Video dibuat di browser, jadi biarkan halaman tetap terbuka. Kecepatan dan hasil bisa berbeda antar HP." },
-  { q: "Apakah bisa dipakai lewat HP?", a: "Bisa, aplikasinya dirancang untuk HP dan juga jalan di komputer. Fitur kirim lewat lembar bagikan bergantung pada HP dan versi aplikasi tujuanmu." },
+  { q: "OneBizPro Go itu apa?", a: "Asisten AI buat kamu yang jalanin bisnis sendirian. Isinya tiga: Go Content (bikin konten), Go Order (catat jualan), dan Go Money (catat pengeluaran dan lihat cuan). Semuanya udah bisa dipakai lewat tiga paket: Go Content, Go Starter, dan Go Complete." },
+  { q: "Go Content itu buat apa?", a: "Buat bikin konten promosi: gambar, carousel, story, video, sampai sampul highlight. AI bantu nulis naskah dan caption-nya, kamu tinggal cek dan rapikan." },
+  { q: "Bisa dipakai di sosmed apa aja?", a: `${FORMATS.map((f) => `${f.nama}: ${f.tujuan}`).join(". ")}. Hasilnya kamu unduh atau share, terus kamu sendiri yang upload.` },
+  { q: "Go Order dan Go Money itu apa?", a: "Go Order bantu catat calon pembeli, pelanggan, penjualan, pembayaran, dan tagihan. Go Money bantu catat pengeluaran dan pemasukan, lalu ngitung perkiraan cuan, kapan balik modal, dan harga minimal. Keduanya nyambung ke Go Content, jadi kelihatan konten mana yang bikin orang beli." },
+  { q: "Bedanya ketiga paket apa?", a: "Paketnya bertingkat. Go Content (Rp39.000) buat bikin konten. Go Starter (Rp49.000) = Go Content + Go Order buat catat jualan. Go Complete (Rp59.000) = Go Starter + Go Money buat catat pengeluaran dan lihat cuan. Paket di atas udah termasuk isi paket di bawahnya." },
+  { q: "Bisa beli Go Order atau Go Money aja?", a: "Belum bisa. Go Order butuh Go Content, dan Go Money butuh Go Order, karena hitungan di Go Money diambil dari penjualan yang dicatat di Go Order." },
+  { q: "Kalau mau tanya dulu sebelum beli, ke mana?", a: "Chat aja lewat WhatsApp, tombolnya ada di halaman ini." },
+  { q: "Beli Go Order dan Go Money di mana?", a: "Lewat Lynk.id. Go Starter udah termasuk Go Order, dan Go Complete termasuk Go Order dan Go Money. Kabar terbaru ada di Instagram " + GO.instagramHandle + "." },
+  { q: "Kredit AI-nya dipisah per modul?", a: `Nggak. Kreditnya satu saldo per bulan, dipakai bareng semua modul di paketmu: ${GO_PAKET.content.name} ${KREDIT.content}, ${GO_PAKET.starter.name} ${KREDIT.starter}, dan ${GO_PAKET.complete.name} ${KREDIT.complete}. Isi atau catat sendiri selalu gratis.` },
+  { q: "Apa aja yang dikirim ke AI? Disimpan nggak?", a: "Cuma yang kamu minta dibaca: teks chat, foto bukti transfer atau struk, atau angka laporan buat Insight. Kamu setujui dulu sebelum dikirim. AI cuma baca dan jelasin, nggak nyimpen atau ngirim apa-apa, dan fotonya nggak disimpan aplikasi. Hasilnya tetap kamu cek dulu sebelum disimpan." },
+  { q: "Go Money itu pembukuan resmi?", a: "Bukan. Go Money ngasih perkiraan dari catatanmu: cuan, balik modal, dan harga minimal. Belum buat laporan pajak, stok barang, resep, utang ke pemasok, atau banyak rekening. Hasilnya bisa diekspor ke CSV buat dikirim ke akuntan." },
+  { q: "Go Content udah bisa jalan otomatis sendiri?", a: "Belum. Go Content bantu nyusun naskah dan tampilan konten kalau kamu minta. Yang mutusin, ngedit, dan upload tetap kamu. Nggak ada posting otomatis ke sosmed mana pun." },
+  { q: "Cocok buat siapa?", a: "Buat seller online, kreator yang jualan, freelancer, penyedia jasa, dan pemilik usaha kecil yang ngurus sosmednya sendiri. Go Order dan Go Money cocok buat yang jualan online atau jasa dengan biaya yang jelas. Tim kecil juga boleh pakai." },
+  { q: "Harganya berapa?", a: priceText },
+  { q: "Aksesnya berapa lama?", a: "30 hari sejak pembayaranmu dicek. Mau lanjut? Tinggal beli lagi. Nggak ada tagihan otomatis." },
+  { q: "Kredit AI itu gimana hitungannya?", a: `Satu naskah AI atau satu kali "Buat ulang" pakai 1 kredit, suara narasi pakai 5 kredit per video. Kreditnya dihitung per bulan. ${creditsText} Kalau kredit habis, kamu tetap bisa nulis sendiri pakai kerangka yang ada, dan pakai ide yang udah tersimpan di bank idemu.` },
+  { q: "Gimana dapat akun dan kode aktivasi?", a: `Beli lewat Lynk.id. Setelah pembayaran dicek, kode aktivasi dikirim ke WhatsApp atau email yang kamu pakai waktu beli, ${GO.aktivasi}. Di aplikasi, pilih Aktivasi akun, isi email dan kodenya, terus bikin kata sandimu sendiri. Kodenya cuma bisa dipakai sekali.` },
+  { q: "Cara pakainya gimana?", a: "Buka aplikasinya di browser HP atau komputer. Isi gaya akunmu sekali (nama, warna, gaya bahasa), pilih jenis konten, tulis topik, pencet Buat dengan AI, pilih template, cek hasilnya, terus unduh atau share lewat HP." },
+  { q: "Bisa bikin video buat Reels, TikTok, atau Shorts?", a: "Bisa, ukuran 9:16 atau 4:5, diunduh jadi MP4. Ada 15+ jenis, dari teks bergerak, obrolan, papan kapur, sampai etalase produk, dan kebanyakan bisa dikasih suara narasi bahasa Indonesia. Ini animasi dari teks dan fotomu ya, bukan edit klip rekamanmu. Videonya dibikin di browser, jadi biarin halamannya tetap kebuka. Kecepatan dan hasilnya bisa beda tiap HP." },
+  { q: "Bisa dipakai dari HP?", a: "Bisa banget, aplikasinya memang dirancang buat HP, dan jalan juga di komputer. Fitur share langsung dari HP tergantung HP dan versi aplikasi tujuanmu." },
 ] as const;

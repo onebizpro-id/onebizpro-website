@@ -23,6 +23,44 @@ export const GO = {
   waPesan: "Halo kak, aku mau tanya soal OneBizPro Go dulu",
 } as const;
 
+// Judul layar pertama. "umum" untuk pengunjung dari bio, grup WA, atau tautan tanpa penanda.
+// Judul lain dipilih dari tautan iklan: ?judul=<kunci>, atau utm_content yang dipetakan di JUDUL_IKLAN.
+// Iklan baru: tambah satu entri di JUDUL, lalu pakai ?judul=<kunci> di tautan iklannya. Jangan menulis janji yang tidak ada di aplikasi.
+export const JUDUL = {
+  umum: {
+    atas: "Konten jualan tiap hari,",
+    sorot: "tanpa ribet.",
+    sub: "Ketik topiknya, AI bikinin naskah, gambar, sampai video. Nggak perlu tampil di kamera, nggak harus jago desain. Kamu tinggal cek, terus posting.",
+  },
+  "tanpa-wajah": {
+    atas: "Konten jualan tiap hari,",
+    sorot: "nggak perlu tampil di kamera.",
+    sub: "Ketik topiknya, AI bikinin naskah, gambar, sampai video. Kamu tinggal cek, terus posting.",
+  },
+  "produk-jadi": {
+    atas: "Produknya udah jadi?",
+    sorot: "Kontennya biar AI yang bantu.",
+    sub: "Pilih produkmu, nama, harga, dan isinya langsung terisi. AI nyusun konten jualannya, kamu tinggal cek, terus posting.",
+  },
+  "mentok-ide": {
+    atas: "Mentok mau posting apa?",
+    sorot: "Ketik topiknya aja.",
+    sub: "AI bikinin naskah, caption, gambar, sampai video. Kamu tinggal cek, terus posting.",
+  },
+} as const;
+export type KunciJudul = keyof typeof JUDUL;
+
+// utm_content yang sudah dipakai iklan Meta (uji 30 Nov 2026): G = tanpa wajah, H = produk jadi.
+export const JUDUL_IKLAN: Record<string, KunciJudul> = { G: "tanpa-wajah", H: "produk-jadi" };
+
+/** Memilih judul dari parameter tautan; selain yang dikenal, kembali ke judul umum. */
+export function pilihJudul(param: Record<string, string | string[] | undefined>): KunciJudul {
+  const satu = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";
+  const judul = satu(param.judul).toLowerCase();
+  if (judul in JUDUL) return judul as KunciJudul;
+  return JUDUL_IKLAN[satu(param.utm_content).toUpperCase()] ?? "umum";
+}
+
 // Tiga paket di Lynk.id, saling bertingkat dan tidak dijual terpisah: Go Order butuh Go Content, Go Money butuh Go Order.
 // Nama dan harga harus sama dengan produk di lynk.id/onebizprogo.
 // Kredit AI per bulan = satu saldo gabungan sesuai paket (di aplikasi: jumlah kuota modul aktif, 300 + 100 + 100).

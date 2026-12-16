@@ -190,7 +190,7 @@ export function GoVideo() {
         <b className="text-[#172d48]">Masih ada {VIDEO_JENIS.length - VIDEO_TAMPIL.length} lagi:</b> {VIDEO_JENIS.filter(([k]) => !(VIDEO_TAMPIL as readonly string[]).includes(k)).map(([, n]) => n).join(", ")}.
       </p>
       <div className="go-card mx-auto mt-12 grid max-w-3xl items-center gap-6 bg-[#fff1a8] p-6 sm:grid-cols-[220px_1fr]">
-        <video className="mx-auto block aspect-[9/16] w-full max-w-[220px] rounded-lg border-2 border-[#172d48] bg-white" src="/go/galeri/suara-ide.mp4" poster="/go/galeri/suara-ide.jpg" controls playsInline preload="none" aria-label="Contoh video dengan suara narasi" />
+        <video className="mx-auto block aspect-[9/16] w-full max-w-[220px] rounded-lg border-2 border-[#172d48] bg-white" src="/go/galeri/suara-ebook.mp4" poster="/go/galeri/suara-ebook.jpg" controls playsInline preload="none" aria-label="Contoh video dengan suara narasi" />
         <div>
           <p className="go-hand text-2xl text-[#2563eb]">nyalain suaranya</p>
           <h3 className="mt-1 text-xl font-bold">Video bersuara, tanpa harus rekam suaramu.</h3>
